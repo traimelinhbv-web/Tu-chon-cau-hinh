@@ -1,6 +1,6 @@
 {
   "app": "DcNam-BuildPC",
-  "updatedAt": "2026-12-14T07:18:18.011Z",
+  "updatedAt": "2026-12-14T07:18:22.031Z",
   "brand": {
     "name": "Dc Nam - Tự Build PC",
     "headline": "Tự chọn cấu hình & báo giá nhanh chóng",
@@ -44,11 +44,6 @@
       "icon": "🔋"
     },
     {
-      "id": "hdd",
-      "name": "HDD",
-      "icon": "🗄️"
-    },
-    {
       "id": "cooler",
       "name": "Tản Nhiệt",
       "icon": "❄️"
@@ -62,6 +57,11 @@
       "id": "keyboard",
       "name": "Bàn Phím",
       "icon": "⌨️"
+    },
+    {
+      "id": "hdd",
+      "name": "HDD",
+      "icon": "🗄️"
     },
     {
       "id": "mouse",
