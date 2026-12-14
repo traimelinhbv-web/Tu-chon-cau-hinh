@@ -202,6 +202,8 @@
                     <button onclick="toggleAutoSync()" id="btn-auto-sync" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-semibold transition">⚡ Tự động lưu: BẬT</button>
                     <button onclick="openCloudConfigModal()" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/30 font-semibold transition">⚙️ Cài đặt GitHub</button>
                     <button onclick="openAddPartModal()" class="px-2.5 py-1 rounded-lg bg-cyan-500 hover:bg-cyan-600 text-white font-semibold transition">+ Thêm linh kiện</button>
+                    <button onclick="openAddPartModal()" class="px-2.5 py-1 rounded-lg bg-cyan-500 hover:bg-cyan-600 text-white font-semibold transition">+ Thêm linh kiện</button>
+<button type="button" onclick="themHangLoatThongMinh()" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold transition">⚡ Thêm hàng loạt</button>
                     <button onclick="exportShopData()" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 font-semibold transition">📤 Xuất dữ liệu</button>
                     <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/30 font-semibold transition">
                         📥 Nhập dữ liệu
@@ -444,6 +446,13 @@
                         </svg>
                         Xem &amp; Tải Ảnh Báo Giá
                     </button>
+                    </button>
+
+            <a href="https://zalo.me/0967146893" target="_blank" rel="noopener noreferrer" onclick="muaNgayZalo0967146893(event)" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center gap-2 transition">
+                💬 Mua Ngay (Zalo 096 714 6893)
+            </a>
+        </div>
+    </div>
                 </div>
             </div>
 
@@ -4483,5 +4492,130 @@
             });
         }
     </script>
+    <script>
+function nhanDienDanhMucThongMinh(ten) {
+    const s = String(ten || '').toLowerCase();
+    if (/(rtx|gtx|vga|card màn|rx\s*\d{3,4}|arc\s*a\d{3})/i.test(s)) return 'vga';
+    if (/(cpu|core\s*i[3579]|i[3579]-\d{4,5}|ryzen\s*[3579]|core\s*ultra)/i.test(s)) return 'cpu';
+    if (/(mainboard|main\s|bo mạch|h610|b760|b650|z790|b550|a520)/i.test(s)) return 'mainboard';
+    if (/(ssd|nvme|m\.2|hdd|ổ cứng|\b500gb\b|\b512gb\b|\b1tb\b|\b2tb\b)/i.test(s)) return 'ssd';
+    if (/\bram\b|ddr4|ddr5|3200mhz|5600mhz|6000mhz/i.test(s)) return 'ram';
+    if (/(nguồn|psu|550w|650w|750w|850w|80\s*plus)/i.test(s)) return 'psu';
+    if (/(màn hình|monitor|\d{2}\s*inch|100hz|144hz|165hz|180hz|240hz)/i.test(s)) return 'monitor';
+    if (/(tản\s*nhiệt|aio|cooler|fan\s*rgb|thermalright|deepcool|jungo)/i.test(s)) return 'cooler';
+    if (/(vỏ\s*case|\bcase\b|bể cá|xigmatek|mik\s*focalors|montech)/i.test(s)) return 'case';
+    return 'other';
+}
+
+function tachGiaThongMinh(raw) {
+    const c = String(raw || '').trim().toLowerCase().replace(/\s+/g, '');
+    const isK = c.includes('k');
+    const digits = c.replace(/[^0-9]/g, '');
+    const n = parseInt(digits, 10) || 0;
+    return isK ? n * 1000 : n;
+}
+
+function themHangLoatThongMinh() {
+    let modal = document.getElementById('modal-them-hang-loat-nhanh');
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'modal-them-hang-loat-nhanh';
+        modal.className = 'fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4';
+        modal.innerHTML = `
+            <div class="bg-[#131a2a] border border-amber-500/40 rounded-2xl max-w-xl w-full p-5 text-white shadow-2xl">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-2.5 mb-3">
+                    <h3 class="font-extrabold text-amber-300 text-sm sm:text-base">⚡ Thêm Hàng Loạt Thông Minh (Tự Vào Đúng Danh Mục)</h3>
+                    <button type="button" onclick="document.getElementById('modal-them-hang-loat-nhanh').classList.add('hidden')" class="text-slate-400 hover:text-white font-bold px-2">✕</button>
+                </div>
+                <p class="text-xs text-slate-400 mb-2">Mỗi dòng 1 tên mã + giá (VD: <code class="text-cyan-300">CPU Intel i5-12400F - 2.650.000</code> hoặc <code class="text-cyan-300">RAM 16GB DDR4 | 980k</code>):</p>
+                <textarea id="txt-hang-loat-nhanh" rows="7" placeholder="CPU Intel Core i5-14600K - 6.250.000&#10;Mainboard B760M Gaming - 2.850.000&#10;RAM 16GB DDR4 3200 - 980k&#10;RTX 4060 8GB - 7.690.000" class="w-full bg-[#0b0f19] border border-slate-700 rounded-xl p-3 text-xs sm:text-sm text-white outline-none"></textarea>
+                <div class="flex justify-end gap-2 mt-3">
+                    <button type="button" onclick="document.getElementById('modal-them-hang-loat-nhanh').classList.add('hidden')" class="px-3 py-2 rounded-xl bg-slate-800 text-xs font-bold">Hủy</button>
+                    <button type="button" onclick="luuHangLoatThongMinh()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-extrabold">✅ Lưu vào đúng danh mục</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+    }
+    modal.classList.remove('hidden');
+    setTimeout(() => document.getElementById('txt-hang-loat-nhanh')?.focus(), 50);
+}
+
+function luuHangLoatThongMinh() {
+    const rawText = document.getElementById('txt-hang-loat-nhanh')?.value || '';
+    const lines = rawText.split(/\r?\n/);
+    if (typeof parts === 'undefined' || !Array.isArray(parts)) {
+        alert('Không tìm thấy danh sách linh kiện "parts" trong file.');
+        return;
+    }
+
+    let themMoi = 0;
+    let capNhatGia = 0;
+
+    lines.forEach((rawLine, idx) => {
+        const line = rawLine.trim();
+        if (!line) return;
+
+        let ten = '';
+        let giaStr = '';
+        const m1 = line.match(/^(.*?)(?:\s+[-|:]\s+)([0-9][0-9.,\s]*(?:k|đ|vnđ|vnd)?)$/i);
+        if (m1) {
+            ten = m1[1].trim();
+            giaStr = m1[2].trim();
+        } else {
+            const m2 = line.match(/^(.*?)([0-9][0-9.,]*(?:\s*(?:k|đ|vnđ|vnd))?)$/i);
+            if (!m2) return;
+            ten = m2[1].replace(/[-|:]+$/, '').trim();
+            giaStr = m2[2].trim();
+        }
+
+        const gia = tachGiaThongMinh(giaStr);
+        if (!ten || gia <= 0) return;
+
+        const tonTai = parts.find(p => String(p.name || '').trim().toLowerCase() === ten.toLowerCase());
+        if (tonTai) {
+            tonTai.price = gia;
+            capNhatGia++;
+        } else {
+            let catId = nhanDienDanhMucThongMinh(ten);
+            if (typeof CATEGORIES !== 'undefined' && Array.isArray(CATEGORIES)) {
+                const existsCat = CATEGORIES.some(c => c.id === catId);
+                if (!existsCat) {
+                    const aliasMap = {
+                        mainboard: ['main', 'bo mach'],
+                        cooler: ['tan', 'cooling', 'fan'],
+                        monitor: ['man hinh', 'lcd'],
+                        other: ['khac', 'phu kien']
+                    };
+                    const found = CATEGORIES.find(c =>
+                        (aliasMap[catId] || []).some(k => String(c.id).toLowerCase().includes(k) || String(c.name).toLowerCase().includes(k))
+                    );
+                    if (found) catId = found.id;
+                }
+            }
+            parts.unshift({
+                id: Date.now() + idx + Math.floor(Math.random() * 1000),
+                cat: catId,
+                name: ten,
+                price: gia
+            });
+            themMoi++;
+        }
+    });
+
+    if (typeof saveParts === 'function') saveParts();
+    if (typeof renderPartsList === 'function') renderPartsList();
+    if (typeof updateSummary === 'function') updateSummary();
+    if (typeof autoSyncToCloud === 'function') autoSyncToCloud();
+
+    document.getElementById('modal-them-hang-loat-nhanh')?.classList.add('hidden');
+    const msg = `Đã thêm ${themMoi} món mới, cập nhật ${capNhatGia} giá`;
+    if (typeof showToast === 'function') {
+        showToast(msg);
+    } else {
+        alert(msg);
+    }
+}
+</script>
 </body>
 </html>
