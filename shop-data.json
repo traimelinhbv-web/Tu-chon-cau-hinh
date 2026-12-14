@@ -1,6 +1,6 @@
 {
   "app": "DcNam-BuildPC",
-  "updatedAt": "2026-12-14T10:22:56.900Z",
+  "updatedAt": "2026-12-14T10:23:00.970Z",
   "brand": {
     "name": "Dc Nam - Tự Build PC",
     "headline": "Tự chọn cấu hình & báo giá nhanh chóng",
@@ -341,20 +341,6 @@
       "spec": "Radiator 240mm | 2 Fan ARGB | Bơm êm ái",
       "price": 1750000,
       "type": "aio"
-    },
-    {
-      "id": "monitor-2",
-      "cat": "monitor",
-      "name": "Màn Hình Gaming 24 inch 180Hz IPS",
-      "spec": "24\" FHD | 180Hz | 1ms | HDR10 | Phù hợp FPS",
-      "price": 3390000
-    },
-    {
-      "id": "monitor-3",
-      "cat": "monitor",
-      "name": "Màn Hình Đồ Họa 27 inch 2K IPS",
-      "spec": "27\" QHD 2560x1440 | IPS | Chuẩn màu sắc nét",
-      "price": 5490000
     },
     {
       "id": "keyboard-1",
