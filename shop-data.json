@@ -1,6 +1,6 @@
 {
   "app": "DcNam-BuildPC",
-  "updatedAt": "2026-12-14T10:23:34.344Z",
+  "updatedAt": "2026-12-14T10:25:54.754Z",
   "brand": {
     "name": "Dc Nam - Tự Build PC",
     "headline": "Tự chọn cấu hình & báo giá nhanh chóng",
@@ -292,38 +292,6 @@
       "name": "MSI MAG A750GL PCIE5 750W Gold",
       "spec": "750W | 80 Plus Gold | Full Modular",
       "price": 2590000
-    },
-    {
-      "id": "case-1",
-      "cat": "case",
-      "name": "Case Văn Phòng Đen Nhỏ Gọn",
-      "spec": "m-ATX | Thép sơn tĩnh điện | Gọn nhẹ",
-      "price": 450000,
-      "theme": "dark"
-    },
-    {
-      "id": "case-2",
-      "cat": "case",
-      "name": "Case Gaming Xigmatek Đen Kính",
-      "spec": "Mặt kính cường lực | Kèm 3 Fan LED RGB",
-      "price": 890000,
-      "theme": "dark"
-    },
-    {
-      "id": "case-3",
-      "cat": "case",
-      "name": "Case Trắng Tinh Khôi White Edition",
-      "spec": "Màu trắng toàn bộ | Kính cường lực | 3 Fan RGB",
-      "price": 1150000,
-      "theme": "white"
-    },
-    {
-      "id": "case-4",
-      "cat": "case",
-      "name": "Case Bể Cá Kính Cường Lực 2 Mặt",
-      "spec": "Full View Kính | Hỗ trợ tản nước 360mm",
-      "price": 1490000,
-      "theme": "aquarium"
     },
     {
       "id": "cooler-1",
