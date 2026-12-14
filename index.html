@@ -715,8 +715,8 @@
                     <select id="edit-part-theme" class="w-full mt-1 bg-[#0b0f19] border border-slate-700 focus:border-cyan-500 rounded-xl px-3 py-2 text-sm text-white outline-none"><option value="dark">Đen</option><option value="white">Trắng</option><option value="aquarium">Bể cá</option></select>
                 </div>
                 <div id="edit-attr-cooler" class="hidden">
-                    <label class="text-xs text-slate-400">Loại tản (hình mô phỏng)</label>
-                    <select id="edit-part-type" class="w-full mt-1 bg-[#0b0f19] border border-slate-700 focus:border-cyan-500 rounded-xl px-3 py-2 text-sm text-white outline-none"><option value="air">Tản khí</option><option value="aio">Tản nước AIO</option></select>
+                    <label class="text-xs text-slate-400">Loại tản (phân loại &amp; hình mô phỏng)</label>
+                    <select id="edit-part-type" class="w-full mt-1 bg-[#0b0f19] border border-slate-700 focus:border-cyan-500 rounded-xl px-3 py-2 text-sm text-white outline-none"><option value="air">Tản khí tháp</option><option value="aio">Tản nước AIO</option></select>
                 </div>
                 <div>
                     <label class="text-xs text-slate-400">Ảnh linh kiện (dán link hoặc tải ảnh)</label>
@@ -1672,6 +1672,320 @@
             }
         ];
 
+        const SEED_COOLERS_V1 = [
+            {
+                "id": "cooler-1",
+                "cat": "cooler",
+                "name": "Tản Nhiệt Khí Jonsbo CR-1000 EVO Black RGB",
+                "brand": "Jonsbo",
+                "spec": "Tản khí | LED Color RGB | Màu đen",
+                "price": 350000,
+                "type": "air"
+            },
+            {
+                "id": "cooler-n2",
+                "cat": "cooler",
+                "name": "Tản Nhiệt Khí X-Star HF1200",
+                "brand": "X-Star",
+                "spec": "Tản khí CPU",
+                "price": 120000,
+                "type": "air"
+            },
+            {
+                "id": "cooler-n3",
+                "cat": "cooler",
+                "name": "Tản Nhiệt Khí SAMA X20 RGB Black",
+                "brand": "SAMA",
+                "spec": "Tản khí | LED RGB | Màu đen",
+                "price": 190000,
+                "type": "air"
+            },
+            {
+                "id": "cooler-n4",
+                "cat": "cooler",
+                "name": "Tản Nhiệt Khí ID-Cooling SE-214-XT ARGB V2",
+                "brand": "ID-Cooling",
+                "spec": "Tản khí | 4 ống đồng | Hỗ trợ LGA 20XX | LED ARGB",
+                "price": 399000,
+                "type": "air"
+            },
+            {
+                "id": "cooler-n5",
+                "cat": "cooler",
+                "name": "Tản Nhiệt Khí Jonsbo CR-3000E Black",
+                "brand": "Jonsbo",
+                "spec": "Tản khí | Không LED | Màu đen",
+                "price": 630000,
+                "type": "air"
+            },
+            {
+                "id": "cooler-n6",
+                "cat": "cooler",
+                "name": "Tản Nhiệt Khí ID-Cooling FROZN A620 PRO SE",
+                "brand": "ID-Cooling",
+                "spec": "Tản khí | 2 fan | 6 ống đồng",
+                "price": 690000,
+                "type": "air"
+            },
+            {
+                "id": "cooler-n7",
+                "cat": "cooler",
+                "name": "Tản Nhiệt Khí Cooler Master Hyper 620S ARGB",
+                "brand": "Cooler Master",
+                "spec": "Tản khí | LED ARGB",
+                "price": 745000,
+                "type": "air"
+            },
+            {
+                "id": "cooler-n8",
+                "cat": "cooler",
+                "name": "Tản Nhiệt Khí ID-Cooling FROZN A620 PRO SE ARGB",
+                "brand": "ID-Cooling",
+                "spec": "Tản khí | 2 fan ARGB | 6 ống đồng",
+                "price": 790000,
+                "type": "air"
+            },
+            {
+                "id": "cooler-n9",
+                "cat": "cooler",
+                "name": "Tản Nhiệt Nước AIO Leopard TK1 240 RGB Black",
+                "brand": "Leopard",
+                "spec": "Tản nước AIO | 240mm | LED RGB | Màu đen",
+                "price": 680000,
+                "type": "aio"
+            },
+            {
+                "id": "cooler-n10",
+                "cat": "cooler",
+                "name": "Tản Nhiệt Nước AIO Leopard TK1 240 RGB White",
+                "brand": "Leopard",
+                "spec": "Tản nước AIO | 240mm | LED RGB | Màu trắng",
+                "price": 690000,
+                "type": "aio"
+            },
+            {
+                "id": "cooler-n11",
+                "cat": "cooler",
+                "name": "Tản Nhiệt Nước AIO Leopard TK1 240 ARGB Black",
+                "brand": "Leopard",
+                "spec": "Tản nước AIO | 240mm | LED ARGB | Màu đen",
+                "price": 790000,
+                "type": "aio"
+            },
+            {
+                "id": "cooler-n12",
+                "cat": "cooler",
+                "name": "Tản Nhiệt Nước AIO Leopard TK1 240 ARGB White",
+                "brand": "Leopard",
+                "spec": "Tản nước AIO | 240mm | LED ARGB | Màu trắng",
+                "price": 810000,
+                "type": "aio"
+            },
+            {
+                "id": "cooler-n13",
+                "cat": "cooler",
+                "name": "Tản Nhiệt Nước AIO SAMA L70 240 Black ARGB",
+                "brand": "SAMA",
+                "spec": "Tản nước AIO | 240mm | LED ARGB | Màu đen",
+                "price": 1300000,
+                "type": "aio"
+            },
+            {
+                "id": "cooler-n14",
+                "cat": "cooler",
+                "name": "Tản Nhiệt Nước AIO Jonsbo TG-360 Black ARGB",
+                "brand": "Jonsbo",
+                "spec": "Tản nước AIO | 360mm | LED ARGB | Màu đen",
+                "price": 1300000,
+                "type": "aio"
+            },
+            {
+                "id": "cooler-n15",
+                "cat": "cooler",
+                "name": "Tản Nhiệt Nước AIO Thermalright Aqua Elite 360 V3 Black ARGB",
+                "brand": "Thermalright",
+                "spec": "Tản nước AIO | 360mm | LED ARGB | Màu đen",
+                "price": 1350000,
+                "type": "aio"
+            },
+            {
+                "id": "cooler-n16",
+                "cat": "cooler",
+                "name": "Tản Nhiệt Nước AIO Einarex Vertex Lite 360 Black ARGB",
+                "brand": "Einarex",
+                "spec": "Tản nước AIO | 360mm | LED ARGB | Màu đen",
+                "price": 1350000,
+                "type": "aio"
+            },
+            {
+                "id": "cooler-n17",
+                "cat": "cooler",
+                "name": "Tản Nhiệt Nước AIO Thermalright Aqua Elite 360 V6 Black ARGB",
+                "brand": "Thermalright",
+                "spec": "Tản nước AIO | 360mm | LED ARGB | Màu đen",
+                "price": 1450000,
+                "type": "aio"
+            },
+            {
+                "id": "cooler-n18",
+                "cat": "cooler",
+                "name": "Tản Nhiệt Nước AIO ID-Cooling FX240 ARGB LCD",
+                "brand": "ID-Cooling",
+                "spec": "Tản nước AIO | 240mm | LED ARGB | Màn hình LCD",
+                "price": 1550000,
+                "type": "aio"
+            },
+            {
+                "id": "cooler-n19",
+                "cat": "cooler",
+                "name": "Tản Nhiệt Nước AIO Jonsbo TH-240 Black ARGB",
+                "brand": "Jonsbo",
+                "spec": "Tản nước AIO | 240mm | LED ARGB | Hiển thị nhiệt độ | Màu đen",
+                "price": 1700000,
+                "type": "aio"
+            },
+            {
+                "id": "cooler-n20",
+                "cat": "cooler",
+                "name": "Tản Nhiệt Nước AIO ID-Cooling FX360 ARGB LCD",
+                "brand": "ID-Cooling",
+                "spec": "Tản nước AIO | 360mm | LED ARGB | Màn hình LCD",
+                "price": 1750000,
+                "type": "aio"
+            }
+        ];
+
+        const SEED_HDDS_V1 = [
+            {
+                "id": "hdd-n1",
+                "cat": "hdd",
+                "name": "Ổ Cứng HDD Western Digital Caviar Blue 1TB WD10EARZ",
+                "brand": "Western Digital",
+                "spec": "1TB | Cache 64MB | 5400RPM",
+                "price": 3400000
+            },
+            {
+                "id": "hdd-n2",
+                "cat": "hdd",
+                "name": "Ổ Cứng HDD Western Digital Caviar Blue 2TB WD20EARZ",
+                "brand": "Western Digital",
+                "spec": "2TB | Cache 64MB | 5400RPM",
+                "price": 3800000
+            },
+            {
+                "id": "hdd-n3",
+                "cat": "hdd",
+                "name": "Ổ Cứng HDD Western Digital Caviar Blue 2TB WD20EZBX",
+                "brand": "Western Digital",
+                "spec": "2TB | Cache 256MB | 7200RPM",
+                "price": 3900000
+            },
+            {
+                "id": "hdd-n4",
+                "cat": "hdd",
+                "name": "Ổ Cứng HDD Seagate Barracuda 4TB ST4000DM004",
+                "brand": "Seagate",
+                "spec": "4TB",
+                "price": 4850000
+            },
+            {
+                "id": "hdd-n5",
+                "cat": "hdd",
+                "name": "Ổ Cứng HDD Western Digital Caviar Blue 4TB WD40EZZX",
+                "brand": "Western Digital",
+                "spec": "4TB | Cache 128MB | 5400RPM",
+                "price": 4950000
+            },
+            {
+                "id": "hdd-n6",
+                "cat": "hdd",
+                "name": "Ổ Cứng HDD Western Digital Red Plus 4TB WD40EFZZ",
+                "brand": "Western Digital",
+                "spec": "4TB | 3.5 inch | Cache 128MB | 5400RPM",
+                "price": 5750000
+            },
+            {
+                "id": "hdd-n7",
+                "cat": "hdd",
+                "name": "Ổ Cứng HDD Western Digital Purple 4TB WD44PURZ",
+                "brand": "Western Digital",
+                "spec": "4TB | Cache 128MB | 5400RPM",
+                "price": 5950000
+            },
+            {
+                "id": "hdd-n8",
+                "cat": "hdd",
+                "name": "Ổ Cứng HDD Western Digital Purple 6TB WD64PURZ",
+                "brand": "Western Digital",
+                "spec": "6TB | Cache 256MB",
+                "price": 7650000
+            },
+            {
+                "id": "hdd-n9",
+                "cat": "hdd",
+                "name": "Ổ Cứng HDD Western Digital Enterprise Ultrastar HA340 4TB WUS721204BLE6L4",
+                "brand": "Western Digital",
+                "spec": "4TB | Cache 256MB | 7200RPM",
+                "price": 7950000
+            },
+            {
+                "id": "hdd-n10",
+                "cat": "hdd",
+                "name": "Ổ Cứng HDD Western Digital Red Plus 6TB WD60EFPX",
+                "brand": "Western Digital",
+                "spec": "6TB | 3.5 inch | Cache 256MB | 5400RPM",
+                "price": 8750000
+            },
+            {
+                "id": "hdd-n11",
+                "cat": "hdd",
+                "name": "Ổ Cứng HDD Western Digital Purple 8TB WD85PURZ",
+                "brand": "Western Digital",
+                "spec": "8TB | Cache 256MB",
+                "price": 10900000
+            },
+            {
+                "id": "hdd-n12",
+                "cat": "hdd",
+                "name": "Ổ Cứng HDD Western Digital Enterprise Ultrastar HA340 8TB WUS721208BLE6L4",
+                "brand": "Western Digital",
+                "spec": "8TB | Cache 256MB | 7200RPM",
+                "price": 11900000
+            },
+            {
+                "id": "hdd-n13",
+                "cat": "hdd",
+                "name": "Ổ Cứng HDD Western Digital Red Plus 8TB WD80EFPX",
+                "brand": "Western Digital",
+                "spec": "8TB | 3.5 inch | Cache 256MB | 5640RPM",
+                "price": 11900000
+            },
+            {
+                "id": "hdd-n14",
+                "cat": "hdd",
+                "name": "Ổ Cứng HDD Western Digital Red Plus 10TB WD100EFGX",
+                "brand": "Western Digital",
+                "spec": "10TB | 3.5 inch | Cache 512MB | 7200RPM",
+                "price": 13900000
+            },
+            {
+                "id": "hdd-n15",
+                "cat": "hdd",
+                "name": "Ổ Cứng HDD Western Digital Purple Pro 10TB WD102PURP",
+                "brand": "Western Digital",
+                "spec": "10TB | 3.5 inch | SATA 3 | Cache 512MB | 7200RPM",
+                "price": 14990000
+            },
+            {
+                "id": "hdd-n16",
+                "cat": "hdd",
+                "name": "Ổ Cứng HDD Synology HAT3310 12TB HAT3310-12T",
+                "brand": "Synology",
+                "spec": "12TB | 3.5 inch | SATA",
+                "price": 15790000
+            }
+        ];
+
         const DEFAULT_PARTS = [
             // CPU
             { id: 'cpu-1', cat: 'cpu', name: 'Intel Core i3 12100F Tray', spec: '4 Nhân 8 Luồng | Up to 4.3GHz | LGA1700', price: 2150000 },
@@ -1709,9 +2023,7 @@
             { id: 'ssd-3', cat: 'ssd', name: 'WD Black SN850X 1TB NVMe Gen4', spec: 'PCIe 4.0 | Đọc 7300MB/s | Siêu tốc độ', price: 2490000 },
 
             // HDD
-            { id: 'hdd-1', cat: 'hdd', name: 'Western Digital Blue 1TB 7200RPM', spec: '3.5 inch SATA3 | 64MB Cache | Lưu trữ dữ liệu', price: 1150000 },
-            { id: 'hdd-2', cat: 'hdd', name: 'Seagate Barracuda 2TB 7200RPM', spec: '3.5 inch SATA3 | 256MB Cache | Dung lượng lớn', price: 1590000 },
-            { id: 'hdd-3', cat: 'hdd', name: 'Western Digital Purple 4TB Surveillance', spec: '3.5 inch SATA3 | Chạy bền bỉ 24/7 | Lưu camera/media', price: 2650000 },
+            ...SEED_HDDS_V1,
 
             // PSU
             { id: 'psu-1', cat: 'psu', name: 'Xigmatek X-Power III 450W', spec: '450W | Hiệu suất 80% | Dây đen', price: 690000 },
@@ -1725,9 +2037,7 @@
             { id: 'case-4', cat: 'case', name: 'Case Bể Cá Kính Cường Lực 2 Mặt', spec: 'Full View Kính | Hỗ trợ tản nước 360mm', price: 1490000, theme: 'aquarium' },
 
             // Cooler
-            { id: 'cooler-1', cat: 'cooler', name: 'Tản Nhiệt Khí Jonsbo CR-1000 EVO', spec: 'Tháp đơn 4 ống đồng | Fan 12cm LED RGB', price: 420000, type: 'air' },
-            { id: 'cooler-2', cat: 'cooler', name: 'Tản Nhiệt Khí Thermalright PA120 SE', spec: 'Tháp đôi 6 ống đồng | Hiệu năng cực cao', price: 890000, type: 'air' },
-            { id: 'cooler-3', cat: 'cooler', name: 'Tản Nước AIO DeepCool LE520 240mm', spec: 'Radiator 240mm | 2 Fan ARGB | Bơm êm ái', price: 1750000, type: 'aio' },
+            ...SEED_COOLERS_V1,
 
             // Monitor
             ...SEED_MONITORS_V1,
@@ -1811,6 +2121,7 @@
         let partSortMode = 'custom';
         let activeBrand = 'all';
         let activeSize = 'all';
+        let activeType = 'all';
         let sizeGroups = [22, 24, 27, 32, 34, 43];
         let _filterBrands = [];
         let editPartImg = '';
@@ -1853,15 +2164,53 @@
         let lastManualImportAt = 0;
         let newPartUploadedBase64 = '';
 
+        const SEEDS = [
+            { id: 'monitors-v1', parts: SEED_MONITORS_V1 },
+            {
+                id: 'coolers-v1',
+                parts: SEED_COOLERS_V1,
+                // Cập nhật bản mẫu cũ (chỉ khi anh chưa tự sửa tên)
+                replaceNames: { 'cooler-1': 'Tản Nhiệt Khí Jonsbo CR-1000 EVO' },
+                // Xóa tản mẫu cũ chưa dùng cho PC mẫu nào (chỉ khi còn nguyên tên gốc)
+                removeNames: { 'cooler-2': 'Tản Nhiệt Khí Thermalright PA120 SE', 'cooler-3': 'Tản Nhiệt Nước AIO DeepCool LE520 240mm' }
+            },
+            {
+                id: 'hdds-v1',
+                parts: SEED_HDDS_V1,
+                removeNames: { 'hdd-1': 'Western Digital Blue 1TB 7200RPM', 'hdd-2': 'Seagate Barracuda 2TB 7200RPM', 'hdd-3': 'Western Digital Purple 4TB Surveillance' }
+            }
+        ];
+
         function applySeeds() {
             if (!Array.isArray(seedsApplied)) seedsApplied = [];
-            if (seedsApplied.includes('monitors-v1')) return false;
-            const have = new Set(partsDB.map(p => p.id));
-            let added = 0;
-            SEED_MONITORS_V1.forEach(p => { if (!have.has(p.id)) { partsDB.push({ ...p }); added++; } });
-            seedsApplied.push('monitors-v1');
+            let changed = false;
+            SEEDS.forEach(seed => {
+                if (seedsApplied.includes(seed.id)) return;
+                const have = new Set(partsDB.map(p => p.id));
+                seed.parts.forEach(p => {
+                    if (!have.has(p.id)) {
+                        partsDB.push({ ...p });
+                        changed = true;
+                    } else if (seed.replaceNames && seed.replaceNames[p.id]) {
+                        const ex = partsDB.find(x => x.id === p.id);
+                        if (ex && ex.name === seed.replaceNames[p.id]) {
+                            Object.assign(ex, { name: p.name, spec: p.spec, price: p.price, brand: p.brand, type: p.type });
+                            changed = true;
+                        }
+                    }
+                });
+                Object.entries(seed.removeNames || {}).forEach(([id, origName]) => {
+                    const ex = partsDB.find(x => x.id === id);
+                    if (!ex || ex.name !== origName) return;
+                    const used = (samplePCs || []).some(pc => Object.values(pc.partIds || {}).includes(id));
+                    if (used) return;
+                    partsDB = partsDB.filter(x => x.id !== id);
+                    changed = true;
+                });
+                seedsApplied.push(seed.id);
+            });
             try { localStorage.setItem('dcnam_seeds', JSON.stringify(seedsApplied)); } catch (e) {}
-            return added > 0;
+            return changed;
         }
 
         function setSyncBadge(text) {
@@ -3073,6 +3422,7 @@
             activeCategory = catId;
             activeBrand = 'all';
             activeSize = 'all';
+            activeType = 'all';
             renderCategoryTabs();
             renderPartsList();
         }
@@ -3090,7 +3440,7 @@
             ['Jonsbo','Jonsbo'],['Thermalright','Thermalright'],['DeepCool','DeepCool'],['GIGABYTE','GIGABYTE'],['Zotac','Zotac'],
             ['ID-Cooling','ID-Cooling'],['ID Cooling','ID-Cooling'],['VSP','VSP'],['Kenoo','Kenoo'],['Lexar','Lexar'],['Hiksemi','Hiksemi'],
             ['Dato','Dato'],['TeamGroup','TeamGroup'],['ASRock','ASRock'],['NVIDIA','NVIDIA'],['Logitech','Logitech'],['Razer','Razer'],
-            ['Acer','Acer'],['HP','HP'],['Apple','Apple']
+            ['Acer','Acer'],['HP','HP'],['Apple','Apple'],['SAMA','SAMA'],['Synology','Synology'],['X-STAR','X-Star'],['XSTAR','X-Star'],['Cooler Master','Cooler Master'],['EINAREX','Einarex'],['Leopard','Leopard']
         ];
         const BRAND_REGEXES = BRAND_LIST.map(([key, label]) => [new RegExp('(^|[^A-Za-z0-9])' + key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z0-9])', 'i'), label]);
 
@@ -3141,6 +3491,15 @@
             return uniq.length ? uniq : [22, 24, 27, 32, 34, 43];
         }
 
+        function getTypeKey(p) {
+            if (p.cat !== 'cooler') return '';
+            return p.type === 'aio' ? 'aio' : 'air';
+        }
+
+        function typeLabel(k) {
+            return k === 'aio' ? 'Tản nước AIO' : 'Tản khí tháp';
+        }
+
         function filterChip(active, label, count, onclick) {
             const cls = active
                 ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold'
@@ -3150,6 +3509,7 @@
 
         function setFilter(kind, idx) {
             if (kind === 'brand') activeBrand = idx < 0 ? 'all' : (_filterBrands[idx] || 'all');
+            else if (kind === 'type') activeType = idx;
             else activeSize = idx === 'all' ? 'all' : idx;
             renderPartsList();
         }
@@ -3180,11 +3540,22 @@
             }
             if (activeSize !== 'all' && !sizeKeys.includes(activeSize)) activeSize = 'all';
 
-            if (inCat.length === 0 || (_filterBrands.length < 2 && !hasSizes)) {
+            const typeMap = new Map();
+            inCat.forEach(p => { const k = getTypeKey(p); if (k) typeMap.set(k, (typeMap.get(k) || 0) + 1); });
+            const hasTypes = typeMap.size > 0;
+            if (activeType !== 'all' && !typeMap.has(activeType)) activeType = 'all';
+
+            if (inCat.length === 0 || (_filterBrands.length < 2 && !hasSizes && !hasTypes)) {
                 bar.innerHTML = ''; bar.classList.add('hidden'); return;
             }
             bar.classList.remove('hidden');
             let html = '';
+            if (hasTypes) {
+                html += `<div class="flex items-start gap-2"><span class="shrink-0 pt-1.5 text-[11px] font-bold uppercase tracking-wide text-cyan-300 w-16">Loại</span><div class="flex flex-wrap gap-1.5">`
+                    + filterChip(activeType === 'all', 'Tất cả', inCat.length, 'setFilter(\'type\', \'all\')')
+                    + ['air', 'aio'].filter(k => typeMap.has(k)).map(k => filterChip(activeType === k, typeLabel(k), typeMap.get(k), `setFilter('type', '${k}')`)).join('')
+                    + `</div></div>`;
+            }
             if (_filterBrands.length >= 2) {
                 html += `<div class="flex items-start gap-2"><span class="shrink-0 pt-1.5 text-[11px] font-bold uppercase tracking-wide text-cyan-300 w-16">Hãng</span><div class="flex flex-wrap gap-1.5">`
                     + filterChip(activeBrand === 'all', 'Tất cả', inCat.length, 'setFilter(\'brand\', -1)')
@@ -3211,6 +3582,7 @@
                 }
                 if (p.cat !== activeCategory) return false;
                 if (activeBrand !== 'all' && getBrand(p) !== activeBrand) return false;
+                if (activeType !== 'all' && getTypeKey(p) !== activeType) return false;
                 if (activeSize !== 'all') {
                     const k = getSizeKey(p);
                     if (activeSize === 'none') { if (k) return false; }
@@ -3270,7 +3642,7 @@
                                     <span class="part-top-price text-[11px] font-semibold text-amber-300/90">${formatVND(part.price)}</span>
                                 </div>
                                 <h3 class="font-bold text-sm text-white leading-snug line-clamp-2">${part.name}</h3>
-                                <div class="text-[10px] text-cyan-300/80 mt-0.5">🏷️ ${escapeHtml(getBrand(part))}${getSizeKey(part) ? ' · ' + escapeHtml(sizeLabel(getSizeKey(part))) : ''}</div>
+                                <div class="text-[10px] text-cyan-300/80 mt-0.5">🏷️ ${escapeHtml(getBrand(part))}${getSizeKey(part) ? ' · ' + escapeHtml(sizeLabel(getSizeKey(part))) : ''}${getTypeKey(part) ? ' · ' + typeLabel(getTypeKey(part)) : ''}</div>
                                 <p class="text-xs text-slate-400 mt-1 line-clamp-2">${part.spec}</p>
                             </div>
                         </div>
@@ -3646,6 +4018,7 @@
             closeClassifyModal();
             activeBrand = 'all';
             activeSize = 'all';
+            activeType = 'all';
             renderPartsList();
             showToast(changed || sizeChanged ? 'Đã lưu phân loại!' : 'Không có gì thay đổi', changed || sizeChanged ? 'success' : 'info');
             if (changed || sizeChanged) scheduleAutoSync(700);
@@ -3660,6 +4033,7 @@
             closeClassifyModal();
             activeBrand = 'all';
             activeSize = 'all';
+            activeType = 'all';
             renderPartsList();
             showToast(n ? `Đã đặt lại phân loại tự động cho ${n} linh kiện` : 'Danh mục này đang để tự động hết rồi', 'info');
             if (n) scheduleAutoSync(700);
@@ -4004,7 +4378,7 @@
             samplePCs = JSON.parse(JSON.stringify(DEFAULT_SAMPLE_PCS));
             activeCategory = CATEGORIES[0]?.id || 'cpu';
             partsDB = JSON.parse(JSON.stringify(DEFAULT_PARTS));
-            seedsApplied = ['monitors-v1'];
+            seedsApplied = SEEDS.map(x => x.id);
             sizeGroups = [22, 24, 27, 32, 34, 43];
             saveSizeGroups();
             try { localStorage.setItem('dcnam_seeds', JSON.stringify(seedsApplied)); } catch (e) {}
