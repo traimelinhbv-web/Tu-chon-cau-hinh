@@ -1,6 +1,6 @@
 {
   "app": "DcNam-BuildPC",
-  "updatedAt": "2026-12-14T07:18:22.031Z",
+  "updatedAt": "2026-12-14T09:51:05.813Z",
   "brand": {
     "name": "Dc Nam - Tự Build PC",
     "headline": "Tự chọn cấu hình & báo giá nhanh chóng",
@@ -34,14 +34,19 @@
       "icon": "💾"
     },
     {
-      "id": "case",
-      "name": "Vỏ Case",
-      "icon": "🖥️"
+      "id": "hdd",
+      "name": "HDD",
+      "icon": "🗄️"
     },
     {
       "id": "psu",
       "name": "Nguồn",
       "icon": "🔋"
+    },
+    {
+      "id": "case",
+      "name": "Vỏ Case",
+      "icon": "🖥️"
     },
     {
       "id": "cooler",
@@ -57,11 +62,6 @@
       "id": "keyboard",
       "name": "Bàn Phím",
       "icon": "⌨️"
-    },
-    {
-      "id": "hdd",
-      "name": "HDD",
-      "icon": "🗄️"
     },
     {
       "id": "mouse",
@@ -134,6 +134,19 @@
         "cooler": "cooler-1"
       }
     }
+  ],
+  "seedsApplied": [
+    "monitors-v1",
+    "coolers-v1",
+    "hdds-v1"
+  ],
+  "sizeGroups": [
+    22,
+    24,
+    27,
+    32,
+    34,
+    43
   ],
   "parts": [
     {
@@ -327,27 +340,6 @@
       "img": ""
     },
     {
-      "id": "hdd-1",
-      "cat": "hdd",
-      "name": "Western Digital Blue 1TB 7200RPM",
-      "spec": "3.5 inch SATA3 | 64MB Cache | Lưu trữ dữ liệu",
-      "price": 1150000
-    },
-    {
-      "id": "hdd-2",
-      "cat": "hdd",
-      "name": "Seagate Barracuda 2TB 7200RPM",
-      "spec": "3.5 inch SATA3 | 256MB Cache | Dung lượng lớn",
-      "price": 1590000
-    },
-    {
-      "id": "hdd-3",
-      "cat": "hdd",
-      "name": "Western Digital Purple 4TB Surveillance",
-      "spec": "3.5 inch SATA3 | Chạy bền bỉ 24/7 | Lưu camera/media",
-      "price": 2650000
-    },
-    {
       "id": "psu-2",
       "cat": "psu",
       "name": "Corsair CV650 650W 80 Plus Bronze",
@@ -396,18 +388,11 @@
     {
       "id": "cooler-1",
       "cat": "cooler",
-      "name": "Tản Nhiệt Khí Jonsbo CR-1000 EVO",
-      "spec": "Tháp đơn 4 ống đồng | Fan 12cm LED RGB",
-      "price": 420000,
-      "type": "air"
-    },
-    {
-      "id": "cooler-2",
-      "cat": "cooler",
-      "name": "Tản Nhiệt Khí Thermalright PA120 SE",
-      "spec": "Tháp đôi 6 ống đồng | Hiệu năng cực cao",
-      "price": 890000,
-      "type": "air"
+      "name": "Tản Nhiệt Khí Jonsbo CR-1000 EVO Black RGB",
+      "spec": "Tản khí | LED Color RGB | Màu đen",
+      "price": 350000,
+      "type": "air",
+      "brand": "Jonsbo"
     },
     {
       "id": "cooler-3",
@@ -1285,6 +1270,1075 @@
       "spec": "Màu Đen | Kính cường lực | Thiết kế gaming nổi bật",
       "price": 1050000,
       "theme": "dark"
+    },
+    {
+      "id": "monitor-n1",
+      "cat": "monitor",
+      "name": "Màn Hình EDRA EGM22F100H",
+      "spec": "21.5 inch | IPS | FHD | 5ms | 100Hz",
+      "price": 1380000
+    },
+    {
+      "id": "monitor-n2",
+      "cat": "monitor",
+      "name": "Màn hình di động EDRA EPM16F60S",
+      "spec": "15.6 inch | IPS | FHD | 60Hz",
+      "price": 1490000
+    },
+    {
+      "id": "monitor-n3",
+      "cat": "monitor",
+      "name": "Màn Hình ViewSonic VA2215-H",
+      "spec": "21.5 inch | FHD | VA | 100Hz | 4ms | ViewMode",
+      "price": 1580000
+    },
+    {
+      "id": "monitor-n4",
+      "cat": "monitor",
+      "name": "Màn Hình AOC 22B40HM",
+      "spec": "21.5 inch | VA | FHD | 120Hz | 1ms",
+      "price": 1580000
+    },
+    {
+      "id": "monitor-n5",
+      "cat": "monitor",
+      "name": "Màn Hình MSI PRO MP225 E12VL",
+      "spec": "21.45 inch | VA | FHD | 120Hz | 1ms",
+      "price": 1630000
+    },
+    {
+      "id": "monitor-n6",
+      "cat": "monitor",
+      "name": "Màn Hình ViewSonic VA2214-H",
+      "spec": "21.5 inch | IPS | FHD | 100Hz | 4ms",
+      "price": 1700000
+    },
+    {
+      "id": "monitor-n7",
+      "cat": "monitor",
+      "name": "Màn Hình Gaming EDRA EGM24F144H",
+      "spec": "23.8 inch | IPS | FHD | 144Hz | 1ms",
+      "price": 1690000
+    },
+    {
+      "id": "monitor-n8",
+      "cat": "monitor",
+      "name": "Màn Hình MSI PRO MP242L",
+      "spec": "23.8 inch | IPS | 100Hz | FHD | 1ms",
+      "price": 1850000
+    },
+    {
+      "id": "monitor-n9",
+      "cat": "monitor",
+      "name": "Màn Hình ViewSonic VA2432-H-2",
+      "spec": "23.8 inch | IPS | FHD | 100Hz | 1ms",
+      "price": 1900000
+    },
+    {
+      "id": "monitor-n10",
+      "cat": "monitor",
+      "name": "Màn Hình LG 22U401A-B",
+      "spec": "21.5 inch | VA | FHD | 100Hz | 1ms",
+      "price": 1950000
+    },
+    {
+      "id": "monitor-n11",
+      "cat": "monitor",
+      "name": "Màn Hình AOC 24B36XE",
+      "spec": "23.8 inch | IPS | FHD | 144Hz | 0.5ms",
+      "price": 1950000
+    },
+    {
+      "id": "monitor-n12",
+      "cat": "monitor",
+      "name": "Màn Hình EDRA EGM27F120H",
+      "spec": "27 inch | IPS | FHD | 120Hz | 1ms",
+      "price": 2050000
+    },
+    {
+      "id": "monitor-n13",
+      "cat": "monitor",
+      "name": "Màn Hình Lenovo L24-4e 68C2KAC1VN",
+      "spec": "23.8 inch | IPS | FHD | 100Hz | 4ms",
+      "price": 2050000
+    },
+    {
+      "id": "monitor-n14",
+      "cat": "monitor",
+      "name": "Màn hình Dell E2225HM",
+      "spec": "21.5 inch | VA | FHD | 100Hz- 5ms",
+      "price": 2150000
+    },
+    {
+      "id": "monitor-n15",
+      "cat": "monitor",
+      "name": "Màn Hình Dell SE2225HM",
+      "spec": "21.5 inch | VA | FHD | 100Hz | 5ms",
+      "price": 2150000
+    },
+    {
+      "id": "monitor-n16",
+      "cat": "monitor",
+      "name": "Màn Hình ASUS VY249HG2",
+      "spec": "23.8 inch | IPS | FHD | 144Hz | 1ms",
+      "price": 2150000
+    },
+    {
+      "id": "monitor-n17",
+      "cat": "monitor",
+      "name": "Màn Hình ASUS VA249HG2",
+      "spec": "23.8 inch | IPS | FHD | 144Hz | 1ms",
+      "price": 2150000
+    },
+    {
+      "id": "monitor-n18",
+      "cat": "monitor",
+      "name": "Màn Hình SAMSUNG G3 G31H LS24HG310EEXXV",
+      "spec": "24 inch | IPS | FHD | 144Hz | 1ms",
+      "price": 2250000
+    },
+    {
+      "id": "monitor-n19",
+      "cat": "monitor",
+      "name": "Màn Hình ASUS VA259HGA",
+      "spec": "24.5 inch | IPS | FHD | 120Hz | 1ms | Speaker",
+      "price": 2250000
+    },
+    {
+      "id": "monitor-n20",
+      "cat": "monitor",
+      "name": "Màn Hình LG 24U411A-B",
+      "spec": "23.8 inch | IPS | FHD | 120Hz | 1ms",
+      "price": 2280000
+    },
+    {
+      "id": "monitor-n21",
+      "cat": "monitor",
+      "name": "Màn hình LG 24U411B-B",
+      "spec": "23.8 inch | IPS | FHD | 144Hz | 5ms",
+      "price": 2330000
+    },
+    {
+      "id": "monitor-n22",
+      "cat": "monitor",
+      "name": "Màn Hình ViewSonic VA270-H-2",
+      "spec": "27 inch | IPS | FHD | 100Hz | 1ms",
+      "price": 2330000
+    },
+    {
+      "id": "monitor-n23",
+      "cat": "monitor",
+      "name": "Màn hình Dell Pro E2226H",
+      "spec": "21.5 inch | IPS | FHD | 100Hz | 5ms",
+      "price": 2330000
+    },
+    {
+      "id": "monitor-n24",
+      "cat": "monitor",
+      "name": "Màn Hình SAMSUNG G3 G32H LS24HG320EEXXV",
+      "spec": "24 inch | IPS | FHD | 144Hz | 1ms",
+      "price": 2350000
+    },
+    {
+      "id": "monitor-n25",
+      "cat": "monitor",
+      "name": "Màn hình di động ViewSonic VA1650",
+      "spec": "15.6 inch | FHD | IPS | 60Hz | 7ms | USB-C",
+      "price": 2380000
+    },
+    {
+      "id": "monitor-n26",
+      "cat": "monitor",
+      "name": "Màn Hình Lenovo L27-4e 68CDKAC1VN",
+      "spec": "27 inch | IPS | FHD | 100Hz | 4ms",
+      "price": 2450000
+    },
+    {
+      "id": "monitor-n27",
+      "cat": "monitor",
+      "name": "Màn Hình ViewSonic VA27G1-H",
+      "spec": "27 inch | IPS | FHD | 144Hz | 1ms",
+      "price": 2500000
+    },
+    {
+      "id": "monitor-n28",
+      "cat": "monitor",
+      "name": "Màn Hình MSI PRO MP275 E14L",
+      "spec": "27 inch | IPS | FHD | 144Hz | 1ms | Speaker",
+      "price": 2520000
+    },
+    {
+      "id": "monitor-n29",
+      "cat": "monitor",
+      "name": "Màn Hình SAMSUNG G3 G31H LS27HG310EEXXV",
+      "spec": "27 inch | IPS | FHD | 144Hz | 1ms",
+      "price": 2580000
+    },
+    {
+      "id": "monitor-n30",
+      "cat": "monitor",
+      "name": "Màn Hình Gaming AOC 24G50Z2",
+      "spec": "23.8 inch | IPS | FHD | 260Hz | 0.3ms",
+      "price": 2650000
+    },
+    {
+      "id": "monitor-n31",
+      "cat": "monitor",
+      "name": "Màn Hình ASUS VY279HG2",
+      "spec": "27 inch | IPS | FHD | 144Hz | 1ms",
+      "price": 2650000
+    },
+    {
+      "id": "monitor-n32",
+      "cat": "monitor",
+      "name": "Màn Hình ASUS VA279HG2",
+      "spec": "27 inch | IPS | FHD | 144Hz | 1ms",
+      "price": 2650000
+    },
+    {
+      "id": "monitor-n33",
+      "cat": "monitor",
+      "name": "Màn Hình Di Động ASUS ZenScreen MB16AHVE",
+      "spec": "15.6 inch | IPS | FHD | 60Hz | 5ms | USB Type-C",
+      "price": 2690000
+    },
+    {
+      "id": "monitor-n34",
+      "cat": "monitor",
+      "name": "Màn Hình Dell SE2426H",
+      "spec": "23.8 inch | IPS | FHD | 144Hz | 1ms",
+      "price": 2700000
+    },
+    {
+      "id": "monitor-n35",
+      "cat": "monitor",
+      "name": "Màn Hình Dell Pro 24 E2426H",
+      "spec": "23.8 inch | IPS | FHD | 120Hz | 5ms",
+      "price": 2700000
+    },
+    {
+      "id": "monitor-n36",
+      "cat": "monitor",
+      "name": "Màn Hình Lenovo L27i-4A 67BEKAC1VN",
+      "spec": "27 inch | IPS | FHD | 100Hz | 4ms | speaker",
+      "price": 2750000
+    },
+    {
+      "id": "monitor-n37",
+      "cat": "monitor",
+      "name": "Màn Hình ASUS VA279QG",
+      "spec": "27 inch | IPS | FHD | 120Hz | 1ms | Speaker",
+      "price": 2750000
+    },
+    {
+      "id": "monitor-n38",
+      "cat": "monitor",
+      "name": "Màn Hình MSI MAG 245F X24",
+      "spec": "23.8 inch | IPS | FHD | 240Hz | 0.5ms",
+      "price": 2850000
+    },
+    {
+      "id": "monitor-n39",
+      "cat": "monitor",
+      "name": "Màn Hình LG 27U411B-B",
+      "spec": "27 inch | FHD | IPS | 144Hz | HDR10",
+      "price": 2900000
+    },
+    {
+      "id": "monitor-n40",
+      "cat": "monitor",
+      "name": "Màn Hình Gaming LG UltraGear 25G523B-B",
+      "spec": "24.4 inch | IPS | FHD | 200Hz | 1ms",
+      "price": 2950000
+    },
+    {
+      "id": "monitor-n41",
+      "cat": "monitor",
+      "name": "Màn Hình Gaming ViewSonic VX24G31A",
+      "spec": "24 inch | IPS | FHD | 280Hz | 1ms",
+      "price": 2950000
+    },
+    {
+      "id": "monitor-n42",
+      "cat": "monitor",
+      "name": "Màn Hình Gaming AOC 25G50Z",
+      "spec": "24.5 inch | Fast IPS | FHD | 300Hz | 0.3ms",
+      "price": 2950000
+    },
+    {
+      "id": "monitor-n43",
+      "cat": "monitor",
+      "name": "Màn Hình SAMSUNG G3 G32H LS27HG320EEXXV",
+      "spec": "27 inch | IPS | FHD | 144Hz | 1ms",
+      "price": 3050000
+    },
+    {
+      "id": "monitor-n44",
+      "cat": "monitor",
+      "name": "Màn Hình Dell Pro E2425HSM",
+      "spec": "23.8 inch | IPS | FHD | 100Hz | 5ms | speaker",
+      "price": 3250000
+    },
+    {
+      "id": "monitor-n45",
+      "cat": "monitor",
+      "name": "Màn hình Gaming ASUS TUF VG279Q5R",
+      "spec": "27 inch | IPS | FHD | 200Hz | 0.3ms | Speaker",
+      "price": 3290000
+    },
+    {
+      "id": "monitor-n46",
+      "cat": "monitor",
+      "name": "Màn Hình MSI MAG 272F X24",
+      "spec": "27 inch | IPS | FHD | 240Hz | 0.5ms",
+      "price": 3300000
+    },
+    {
+      "id": "monitor-n47",
+      "cat": "monitor",
+      "name": "Màn Hình AOC 27G50Z",
+      "spec": "27 inch | IPS | FHD | 260Hz | 0.3ms",
+      "price": 3350000
+    },
+    {
+      "id": "monitor-n48",
+      "cat": "monitor",
+      "name": "Màn Hình Gaming ViewSonic VX2536A",
+      "spec": "24.5 inch | IPS | FHD | 320Hz | 0.5ms",
+      "price": 3350000
+    },
+    {
+      "id": "monitor-n49",
+      "cat": "monitor",
+      "name": "Màn Hình Dell Pro E2726HS",
+      "spec": "27.0 inch | IPS | FHD | 100Hz | 5ms -speaker",
+      "price": 3350000
+    },
+    {
+      "id": "monitor-n50",
+      "cat": "monitor",
+      "name": "Màn Hình Dell SE2725HG",
+      "spec": "27 inch | IPS | FHD | 200Hz | 1ms",
+      "price": 3500000
+    },
+    {
+      "id": "monitor-n51",
+      "cat": "monitor",
+      "name": "Màn Hình AOC Q27B36X",
+      "spec": "27 inch | IPS | 2K | 144Hz | 0.5ms",
+      "price": 3450000
+    },
+    {
+      "id": "monitor-n52",
+      "cat": "monitor",
+      "name": "Màn Hình ViewSonic VA2708-2K-MHD",
+      "spec": "27 inch | IPS | 2K | 100Hz | 1ms- Speaker",
+      "price": 3520000
+    },
+    {
+      "id": "monitor-n53",
+      "cat": "monitor",
+      "name": "Màn hình Dell E2725HM",
+      "spec": "27 inch | IPS | FHD | 100Hz- 5ms",
+      "price": 3500000
+    },
+    {
+      "id": "monitor-n54",
+      "cat": "monitor",
+      "name": "Màn Hình Dell 27 SE2726H",
+      "spec": "27 inch | IPS | FHD | 144Hz | 1ms",
+      "price": 3520000
+    },
+    {
+      "id": "monitor-n55",
+      "cat": "monitor",
+      "name": "Màn Hình Gaming LG UltraGear 27G523B-B",
+      "spec": "27 inch | IPS | FHD | 200Hz | 1ms",
+      "price": 3550000
+    },
+    {
+      "id": "monitor-n56",
+      "cat": "monitor",
+      "name": "Màn hình Lenovo LOQ 27Q-10 68F3GACBVN",
+      "spec": "27 inch | IPS | 2K | 180Hz | 0.5ms",
+      "price": 3800000
+    },
+    {
+      "id": "monitor-n57",
+      "cat": "monitor",
+      "name": "Màn Hình LG 24U631A-B",
+      "spec": "23.8 inch | IPS | 2K | 100Hz | 5ms",
+      "price": 3900000
+    },
+    {
+      "id": "monitor-n58",
+      "cat": "monitor",
+      "name": "Màn Hình AOC Gaming Q27G40HE",
+      "spec": "27 inch | IPS | 2K | 210Hz | 1ms",
+      "price": 4150000
+    },
+    {
+      "id": "monitor-n59",
+      "cat": "monitor",
+      "name": "Màn Hình Gaming MSI MAG 275QF E21",
+      "spec": "27 inch | IPS | 210Hz | 0.5ms | 2K",
+      "price": 4250000
+    },
+    {
+      "id": "monitor-n60",
+      "cat": "monitor",
+      "name": "Màn Hình LG 27U631A-B",
+      "spec": "27 inch | IPS | 2K | 100Hz | 5ms | USB Type C",
+      "price": 4300000
+    },
+    {
+      "id": "monitor-n61",
+      "cat": "monitor",
+      "name": "Màn Hình Gaming SAMSUNG Odyssey G5 G50F LS27FG502EEXXV",
+      "spec": "27 inch | IPS | 2K | 180Hz | 1ms",
+      "price": 4300000
+    },
+    {
+      "id": "monitor-n62",
+      "cat": "monitor",
+      "name": "Màn Hình Gaming SAMSUNG Odyssey G5 G55C LS27CG552EEXXV",
+      "spec": "27.0 inch | 2K | VA | 165Hz | 1ms | FreeSync | HDR10 | Curved",
+      "price": 4300000
+    },
+    {
+      "id": "monitor-n63",
+      "cat": "monitor",
+      "name": "Màn Hình Gaming ViewSonic VX2758A-2K-PRO-4",
+      "spec": "27 inch | IPS | 2K | 180Hz | 1ms",
+      "price": 4480000
+    },
+    {
+      "id": "monitor-n64",
+      "cat": "monitor",
+      "name": "Màn Hình LG UltraWide 29U531A-W",
+      "spec": "29 inch | IPS | WFHD | 100Hz | 5ms | USB TypeC | Speaker",
+      "price": 4450000
+    },
+    {
+      "id": "monitor-n65",
+      "cat": "monitor",
+      "name": "Màn Hình Dell Pro P2426H",
+      "spec": "24 inch | IPS | FHD | 120Hz | 5ms",
+      "price": 4450000
+    },
+    {
+      "id": "monitor-n66",
+      "cat": "monitor",
+      "name": "Màn Hình Gaming SAMSUNG Odyssey G4 G40H LS27HG400EEXXV",
+      "spec": "27 inch | IPS | FHD | 1ms | 300Hz",
+      "price": 4450000
+    },
+    {
+      "id": "monitor-n67",
+      "cat": "monitor",
+      "name": "Màn Hình Gaming AOC Q27G42ZE",
+      "spec": "27 inch | IPS | 2K | 260Hz | 0.3ms",
+      "price": 4550000
+    },
+    {
+      "id": "monitor-n68",
+      "cat": "monitor",
+      "name": "Màn hình ViewSonic VX3276-MHD-3 31.5 inch FHD IPS",
+      "spec": "Màn hình chính hãng",
+      "price": 4750000
+    },
+    {
+      "id": "monitor-n69",
+      "cat": "monitor",
+      "name": "Màn Hình Đồ Họa ASUS ProArt PA248QFV",
+      "spec": "24.1 inch | IPS | WUXGA | 100Hz | 5ms | Speaker",
+      "price": 4900000
+    },
+    {
+      "id": "monitor-n70",
+      "cat": "monitor",
+      "name": "Màn Hình Gaming LG UltraGear 27G550B-B",
+      "spec": "27 inch | IPS | FHD | 300Hz | 1ms",
+      "price": 4900000
+    },
+    {
+      "id": "monitor-n71",
+      "cat": "monitor",
+      "name": "Màn Hình Dell UltraSharp U2424H",
+      "spec": "23.8 inch | FHD | IPS | 120Hz | 5ms | DRR | TMDS | USB TypeC",
+      "price": 5150000
+    },
+    {
+      "id": "monitor-n72",
+      "cat": "monitor",
+      "name": "Màn Hình LG UltraGear G6 27G610A-B",
+      "spec": "27 inch | IPS | 2K | 200Hz | 1ms",
+      "price": 5150000
+    },
+    {
+      "id": "monitor-n73",
+      "cat": "monitor",
+      "name": "Màn Hình Đồ Họa LG UltraFine 27U711B-B",
+      "spec": "27 inch | IPS | 4K | 60Hz | 5ms",
+      "price": 5350000
+    },
+    {
+      "id": "monitor-n74",
+      "cat": "monitor",
+      "name": "Màn Hình Dell Pro P2426HE",
+      "spec": "24 inch | IPS | FHD | 120Hz | 5ms | USB C | LAN",
+      "price": 5350000
+    },
+    {
+      "id": "monitor-n75",
+      "cat": "monitor",
+      "name": "Màn Hình Dell Pro P2726H",
+      "spec": "27 inch | IPS | FHD | 120Hz | 5ms",
+      "price": 5600000
+    },
+    {
+      "id": "monitor-n76",
+      "cat": "monitor",
+      "name": "Màn Hình Gaming ViewSonic VX2758A-2K-PRO-3",
+      "spec": "27 inch | IPS | 2K | 1ms | 240Hz",
+      "price": 5600000
+    },
+    {
+      "id": "monitor-n77",
+      "cat": "monitor",
+      "name": "Màn Hình Gaming SAMSUNG Odyssey G5 G55H LS32HG552EEXXV",
+      "spec": "32.0 inch | 2K | VA | 180Hz | 1ms | FreeSync | HDR10 | Cong",
+      "price": 5900000
+    },
+    {
+      "id": "monitor-n78",
+      "cat": "monitor",
+      "name": "Màn hình cảm ứng hồng ngoại ViewSonic TD2223-2",
+      "spec": "21.5 inch | VA | FHD | 75Hz | 6.5ms",
+      "price": 6190000
+    },
+    {
+      "id": "monitor-n79",
+      "cat": "monitor",
+      "name": "Màn Hình Gaming AOC 25G4K",
+      "spec": "24.5 inch | IPS | FHD | 0.3ms | 420Hz",
+      "price": 6150000
+    },
+    {
+      "id": "monitor-n80",
+      "cat": "monitor",
+      "name": "Màn Hình Dell Pro 24 Plus P2425D",
+      "spec": "23.8 inch | IPS | 2K | 100Hz | 5ms",
+      "price": 6350000
+    },
+    {
+      "id": "monitor-n81",
+      "cat": "monitor",
+      "name": "Màn Hình Dell UltraSharp U2424HE",
+      "spec": "23.8 inch | FHD | IPS | 120Hz | 5ms | DRR | TMDS | USB TypeC | Network RJ45",
+      "price": 6400000
+    },
+    {
+      "id": "monitor-n82",
+      "cat": "monitor",
+      "name": "Màn hình Dell P2725D",
+      "spec": "27 inch | IPS | QHD | 100Hz- 5ms",
+      "price": 6500000
+    },
+    {
+      "id": "monitor-n83",
+      "cat": "monitor",
+      "name": "Màn hình di động động cảm ứng ViewSonic TD1617A-2K",
+      "spec": "16 inch | WQXGA | 165Hz | 3ms | IPS | Speaker",
+      "price": 6600000
+    },
+    {
+      "id": "monitor-n84",
+      "cat": "monitor",
+      "name": "Màn hình Viewsonic TD2423 23.6 inch FHD VA - Cảm ứng",
+      "spec": "Màn hình chính hãng",
+      "price": 6390000
+    },
+    {
+      "id": "monitor-n85",
+      "cat": "monitor",
+      "name": "Màn Hình Đồ Họa ASUS ProArt PA278QEV",
+      "spec": "27 inch | IPS | 2K | 75Hz | 5ms",
+      "price": 6750000
+    },
+    {
+      "id": "monitor-n86",
+      "cat": "monitor",
+      "name": "Màn Hình ViewSonic VP2766-2K",
+      "spec": "27 inch | 5ms | 2K | 120Hz | Speaker | USB Type-C",
+      "price": 6750000
+    },
+    {
+      "id": "monitor-n87",
+      "cat": "monitor",
+      "name": "Màn Hình SAMSUNG ViewFinity S5 S55GH LS34H550GAEXXV",
+      "spec": "34.0 inch | WQHD | VA | 120Hz | 5ms -màn cong",
+      "price": 6850000
+    },
+    {
+      "id": "monitor-n88",
+      "cat": "monitor",
+      "name": "Màn Hình Dell 27 Plus S2725DSM",
+      "spec": "27 inch | IPS | QHD | 144Hz | 1ms | Speaker",
+      "price": 6950000
+    },
+    {
+      "id": "monitor-n89",
+      "cat": "monitor",
+      "name": "Màn Hình Đồ Họa ViewSonic VA3208-4K-MHD",
+      "spec": "31.5 inch | VA | 60Hz | 4K | 4ms | Speaker",
+      "price": 6950000
+    },
+    {
+      "id": "monitor-n90",
+      "cat": "monitor",
+      "name": "Màn Hình Gaming UltraWide SAMSUNG Odyssey G5 LC34G55TWWEXXV",
+      "spec": "34.0 inch | WQHD | 165Hz | VA | 1ms | FreeSync | HDR10 | Curved",
+      "price": 7200000
+    },
+    {
+      "id": "monitor-n91",
+      "cat": "monitor",
+      "name": "Màn Hình ViewSonic VX3480-2K-PRO",
+      "spec": "34 inch | UWQHD | VA | 165Hz | 1ms",
+      "price": 7590000
+    },
+    {
+      "id": "monitor-n92",
+      "cat": "monitor",
+      "name": "Màn Hình LG UltraFine 27U730B-B",
+      "spec": "27 inch | 4K | IPS | 60Hz | 5ms",
+      "price": 7850000
+    },
+    {
+      "id": "monitor-n93",
+      "cat": "monitor",
+      "name": "Màn Hình Đồ Họa ASUS ProArt PA278QGV",
+      "spec": "27 inch | IPS | 2K | 120Hz | 5ms | Speaker",
+      "price": 7900000
+    },
+    {
+      "id": "monitor-n94",
+      "cat": "monitor",
+      "name": "Màn Hình thông minh SAMSUNG LS32FM701UEXXV",
+      "spec": "32 inch | VA | 4K | 60Hz | 4ms | Speaker | màu trắng",
+      "price": 7900000
+    },
+    {
+      "id": "monitor-n95",
+      "cat": "monitor",
+      "name": "Màn hình kép di động 14 inch VG1457",
+      "spec": "14 inch | IPS | WUXGA | 60Hz | 16ms",
+      "price": 7950000
+    },
+    {
+      "id": "monitor-n96",
+      "cat": "monitor",
+      "name": "Màn Hình Gaming LG UltraGear 34G600A-B",
+      "spec": "34 inch | VA | WQHD | 160Hz | 1ms | Speaker",
+      "price": 8150000
+    },
+    {
+      "id": "monitor-n97",
+      "cat": "monitor",
+      "name": "Màn Hình Đồ Họa SAMSUNG ViewFinity S8 LS32B800PXEXXV",
+      "spec": "32.0 inch | 4K | IPS | 60Hz | 5ms | USB TypeC | Network RJ45",
+      "price": 8650000
+    },
+    {
+      "id": "monitor-n98",
+      "cat": "monitor",
+      "name": "Màn Hình Dell UltraSharp U2724D",
+      "spec": "27.0 inch | 2K | IPS | 120Hz | 5ms | TMDS | VRR | USB TypeC",
+      "price": 9350000
+    },
+    {
+      "id": "monitor-n99",
+      "cat": "monitor",
+      "name": "Màn Hình thông minh SAMSUNG M7 M70D LS43FM702UEXXV",
+      "spec": "43 inch | VA | 4K | 60Hz | 4ms | Speaker",
+      "price": 9990000
+    },
+    {
+      "id": "monitor-n100",
+      "cat": "monitor",
+      "name": "Màn Hình Gaming SAMSUNG Odyssey G5 G50SF LS27FG502SEXXV",
+      "spec": "27 inch | OLED | 2K | 0.03ms | 180Hz",
+      "price": 10590000
+    },
+    {
+      "id": "monitor-n101",
+      "cat": "monitor",
+      "name": "Màn Hình Dell Pro 27 Plus P2725QE",
+      "spec": "27 inch | 4K | 100Hz | 5ms | IPS",
+      "price": 10650000
+    },
+    {
+      "id": "monitor-n102",
+      "cat": "monitor",
+      "name": "Màn hình MSI MAG 272QP QD-OLED X24",
+      "spec": "26.5 inch | QD OLED | 2K | 240Hz | 0.03ms | USB TypeC",
+      "price": 11450000
+    },
+    {
+      "id": "monitor-n103",
+      "cat": "monitor",
+      "name": "Màn Hình Dell UltraSharp U2724DE",
+      "spec": "27.0 inch | 2K | IPS | 120Hz | 5ms | USB TypeC | Network RJ45 | Thunderbolt4",
+      "price": 11600000
+    },
+    {
+      "id": "monitor-n104",
+      "cat": "monitor",
+      "name": "Màn Hình Gaming SAMSUNG Odyssey G6 G61SH LS27HG612SEXXV",
+      "spec": "27 inch | OLED | 2K | 240Hz | 0.03ms",
+      "price": 11830000
+    },
+    {
+      "id": "monitor-n105",
+      "cat": "monitor",
+      "name": "Màn hình Gaming ASUS ROG Strix OLED XG27AQDMG",
+      "spec": "27 inch | QHD | OLED | 240Hz | G-SYNC | DisplayHDR 400",
+      "price": 13900000
+    },
+    {
+      "id": "monitor-n106",
+      "cat": "monitor",
+      "name": "Màn Hình Dell PRO P3225QE",
+      "spec": "31.5 inch | 4K | IPS | 100Hz | 5ms",
+      "price": 14600000
+    },
+    {
+      "id": "monitor-n107",
+      "cat": "monitor",
+      "name": "Màn Hình Dell UltraSharp U3425WE",
+      "spec": "34.14 inch | IPS | QHD | 5ms | 120Hz",
+      "price": 22400000
+    },
+    {
+      "id": "monitor-n108",
+      "cat": "monitor",
+      "name": "Màn hình gaming LG UltraGear 27GX704A-B",
+      "spec": "26.5 inch | OLED | QHD | 240Hz | 0.03ms",
+      "price": 13900000
+    },
+    {
+      "id": "monitor-n109",
+      "cat": "monitor",
+      "name": "Màn hình Gaming ASUS ROG Strix OLED XG27AQWMG",
+      "spec": "26.5 inch | Tandem WOLED | 2K | 280Hz | 0.03ms",
+      "price": 15950000
+    },
+    {
+      "id": "monitor-n110",
+      "cat": "monitor",
+      "name": "Màn Hình Gaming SAMSUNG Odyssey OLED G6 G60SD LS27DG602SEXXV",
+      "spec": "27 inch | OLED | 2K | 360hz | 0.03ms",
+      "price": 16000000
+    },
+    {
+      "id": "cooler-n2",
+      "cat": "cooler",
+      "name": "Tản Nhiệt Khí X-Star HF1200",
+      "brand": "X-Star",
+      "spec": "Tản khí CPU",
+      "price": 120000,
+      "type": "air"
+    },
+    {
+      "id": "cooler-n3",
+      "cat": "cooler",
+      "name": "Tản Nhiệt Khí SAMA X20 RGB Black",
+      "brand": "SAMA",
+      "spec": "Tản khí | LED RGB | Màu đen",
+      "price": 190000,
+      "type": "air"
+    },
+    {
+      "id": "cooler-n4",
+      "cat": "cooler",
+      "name": "Tản Nhiệt Khí ID-Cooling SE-214-XT ARGB V2",
+      "brand": "ID-Cooling",
+      "spec": "Tản khí | 4 ống đồng | Hỗ trợ LGA 20XX | LED ARGB",
+      "price": 399000,
+      "type": "air"
+    },
+    {
+      "id": "cooler-n5",
+      "cat": "cooler",
+      "name": "Tản Nhiệt Khí Jonsbo CR-3000E Black",
+      "brand": "Jonsbo",
+      "spec": "Tản khí | Không LED | Màu đen",
+      "price": 630000,
+      "type": "air"
+    },
+    {
+      "id": "cooler-n6",
+      "cat": "cooler",
+      "name": "Tản Nhiệt Khí ID-Cooling FROZN A620 PRO SE",
+      "brand": "ID-Cooling",
+      "spec": "Tản khí | 2 fan | 6 ống đồng",
+      "price": 690000,
+      "type": "air"
+    },
+    {
+      "id": "cooler-n7",
+      "cat": "cooler",
+      "name": "Tản Nhiệt Khí Cooler Master Hyper 620S ARGB",
+      "brand": "Cooler Master",
+      "spec": "Tản khí | LED ARGB",
+      "price": 745000,
+      "type": "air"
+    },
+    {
+      "id": "cooler-n8",
+      "cat": "cooler",
+      "name": "Tản Nhiệt Khí ID-Cooling FROZN A620 PRO SE ARGB",
+      "brand": "ID-Cooling",
+      "spec": "Tản khí | 2 fan ARGB | 6 ống đồng",
+      "price": 790000,
+      "type": "air"
+    },
+    {
+      "id": "cooler-n9",
+      "cat": "cooler",
+      "name": "Tản Nhiệt Nước AIO Leopard TK1 240 RGB Black",
+      "brand": "Leopard",
+      "spec": "Tản nước AIO | 240mm | LED RGB | Màu đen",
+      "price": 680000,
+      "type": "aio"
+    },
+    {
+      "id": "cooler-n10",
+      "cat": "cooler",
+      "name": "Tản Nhiệt Nước AIO Leopard TK1 240 RGB White",
+      "brand": "Leopard",
+      "spec": "Tản nước AIO | 240mm | LED RGB | Màu trắng",
+      "price": 690000,
+      "type": "aio"
+    },
+    {
+      "id": "cooler-n11",
+      "cat": "cooler",
+      "name": "Tản Nhiệt Nước AIO Leopard TK1 240 ARGB Black",
+      "brand": "Leopard",
+      "spec": "Tản nước AIO | 240mm | LED ARGB | Màu đen",
+      "price": 790000,
+      "type": "aio"
+    },
+    {
+      "id": "cooler-n12",
+      "cat": "cooler",
+      "name": "Tản Nhiệt Nước AIO Leopard TK1 240 ARGB White",
+      "brand": "Leopard",
+      "spec": "Tản nước AIO | 240mm | LED ARGB | Màu trắng",
+      "price": 810000,
+      "type": "aio"
+    },
+    {
+      "id": "cooler-n13",
+      "cat": "cooler",
+      "name": "Tản Nhiệt Nước AIO SAMA L70 240 Black ARGB",
+      "brand": "SAMA",
+      "spec": "Tản nước AIO | 240mm | LED ARGB | Màu đen",
+      "price": 1300000,
+      "type": "aio"
+    },
+    {
+      "id": "cooler-n14",
+      "cat": "cooler",
+      "name": "Tản Nhiệt Nước AIO Jonsbo TG-360 Black ARGB",
+      "brand": "Jonsbo",
+      "spec": "Tản nước AIO | 360mm | LED ARGB | Màu đen",
+      "price": 1300000,
+      "type": "aio"
+    },
+    {
+      "id": "cooler-n15",
+      "cat": "cooler",
+      "name": "Tản Nhiệt Nước AIO Thermalright Aqua Elite 360 V3 Black ARGB",
+      "brand": "Thermalright",
+      "spec": "Tản nước AIO | 360mm | LED ARGB | Màu đen",
+      "price": 1350000,
+      "type": "aio"
+    },
+    {
+      "id": "cooler-n16",
+      "cat": "cooler",
+      "name": "Tản Nhiệt Nước AIO Einarex Vertex Lite 360 Black ARGB",
+      "brand": "Einarex",
+      "spec": "Tản nước AIO | 360mm | LED ARGB | Màu đen",
+      "price": 1350000,
+      "type": "aio"
+    },
+    {
+      "id": "cooler-n17",
+      "cat": "cooler",
+      "name": "Tản Nhiệt Nước AIO Thermalright Aqua Elite 360 V6 Black ARGB",
+      "brand": "Thermalright",
+      "spec": "Tản nước AIO | 360mm | LED ARGB | Màu đen",
+      "price": 1450000,
+      "type": "aio"
+    },
+    {
+      "id": "cooler-n18",
+      "cat": "cooler",
+      "name": "Tản Nhiệt Nước AIO ID-Cooling FX240 ARGB LCD",
+      "brand": "ID-Cooling",
+      "spec": "Tản nước AIO | 240mm | LED ARGB | Màn hình LCD",
+      "price": 1550000,
+      "type": "aio"
+    },
+    {
+      "id": "cooler-n19",
+      "cat": "cooler",
+      "name": "Tản Nhiệt Nước AIO Jonsbo TH-240 Black ARGB",
+      "brand": "Jonsbo",
+      "spec": "Tản nước AIO | 240mm | LED ARGB | Hiển thị nhiệt độ | Màu đen",
+      "price": 1700000,
+      "type": "aio"
+    },
+    {
+      "id": "cooler-n20",
+      "cat": "cooler",
+      "name": "Tản Nhiệt Nước AIO ID-Cooling FX360 ARGB LCD",
+      "brand": "ID-Cooling",
+      "spec": "Tản nước AIO | 360mm | LED ARGB | Màn hình LCD",
+      "price": 1750000,
+      "type": "aio"
+    },
+    {
+      "id": "hdd-n1",
+      "cat": "hdd",
+      "name": "Ổ Cứng HDD Western Digital Caviar Blue 1TB WD10EARZ",
+      "brand": "Western Digital",
+      "spec": "1TB | Cache 64MB | 5400RPM",
+      "price": 3400000
+    },
+    {
+      "id": "hdd-n2",
+      "cat": "hdd",
+      "name": "Ổ Cứng HDD Western Digital Caviar Blue 2TB WD20EARZ",
+      "brand": "Western Digital",
+      "spec": "2TB | Cache 64MB | 5400RPM",
+      "price": 3800000
+    },
+    {
+      "id": "hdd-n3",
+      "cat": "hdd",
+      "name": "Ổ Cứng HDD Western Digital Caviar Blue 2TB WD20EZBX",
+      "brand": "Western Digital",
+      "spec": "2TB | Cache 256MB | 7200RPM",
+      "price": 3900000
+    },
+    {
+      "id": "hdd-n4",
+      "cat": "hdd",
+      "name": "Ổ Cứng HDD Seagate Barracuda 4TB ST4000DM004",
+      "brand": "Seagate",
+      "spec": "4TB",
+      "price": 4850000
+    },
+    {
+      "id": "hdd-n5",
+      "cat": "hdd",
+      "name": "Ổ Cứng HDD Western Digital Caviar Blue 4TB WD40EZZX",
+      "brand": "Western Digital",
+      "spec": "4TB | Cache 128MB | 5400RPM",
+      "price": 4950000
+    },
+    {
+      "id": "hdd-n6",
+      "cat": "hdd",
+      "name": "Ổ Cứng HDD Western Digital Red Plus 4TB WD40EFZZ",
+      "brand": "Western Digital",
+      "spec": "4TB | 3.5 inch | Cache 128MB | 5400RPM",
+      "price": 5750000
+    },
+    {
+      "id": "hdd-n7",
+      "cat": "hdd",
+      "name": "Ổ Cứng HDD Western Digital Purple 4TB WD44PURZ",
+      "brand": "Western Digital",
+      "spec": "4TB | Cache 128MB | 5400RPM",
+      "price": 5950000
+    },
+    {
+      "id": "hdd-n8",
+      "cat": "hdd",
+      "name": "Ổ Cứng HDD Western Digital Purple 6TB WD64PURZ",
+      "brand": "Western Digital",
+      "spec": "6TB | Cache 256MB",
+      "price": 7650000
+    },
+    {
+      "id": "hdd-n9",
+      "cat": "hdd",
+      "name": "Ổ Cứng HDD Western Digital Enterprise Ultrastar HA340 4TB WUS721204BLE6L4",
+      "brand": "Western Digital",
+      "spec": "4TB | Cache 256MB | 7200RPM",
+      "price": 7950000
+    },
+    {
+      "id": "hdd-n10",
+      "cat": "hdd",
+      "name": "Ổ Cứng HDD Western Digital Red Plus 6TB WD60EFPX",
+      "brand": "Western Digital",
+      "spec": "6TB | 3.5 inch | Cache 256MB | 5400RPM",
+      "price": 8750000
+    },
+    {
+      "id": "hdd-n11",
+      "cat": "hdd",
+      "name": "Ổ Cứng HDD Western Digital Purple 8TB WD85PURZ",
+      "brand": "Western Digital",
+      "spec": "8TB | Cache 256MB",
+      "price": 10900000
+    },
+    {
+      "id": "hdd-n12",
+      "cat": "hdd",
+      "name": "Ổ Cứng HDD Western Digital Enterprise Ultrastar HA340 8TB WUS721208BLE6L4",
+      "brand": "Western Digital",
+      "spec": "8TB | Cache 256MB | 7200RPM",
+      "price": 11900000
+    },
+    {
+      "id": "hdd-n13",
+      "cat": "hdd",
+      "name": "Ổ Cứng HDD Western Digital Red Plus 8TB WD80EFPX",
+      "brand": "Western Digital",
+      "spec": "8TB | 3.5 inch | Cache 256MB | 5640RPM",
+      "price": 11900000
+    },
+    {
+      "id": "hdd-n14",
+      "cat": "hdd",
+      "name": "Ổ Cứng HDD Western Digital Red Plus 10TB WD100EFGX",
+      "brand": "Western Digital",
+      "spec": "10TB | 3.5 inch | Cache 512MB | 7200RPM",
+      "price": 13900000
+    },
+    {
+      "id": "hdd-n15",
+      "cat": "hdd",
+      "name": "Ổ Cứng HDD Western Digital Purple Pro 10TB WD102PURP",
+      "brand": "Western Digital",
+      "spec": "10TB | 3.5 inch | SATA 3 | Cache 512MB | 7200RPM",
+      "price": 14990000
+    },
+    {
+      "id": "hdd-n16",
+      "cat": "hdd",
+      "name": "Ổ Cứng HDD Synology HAT3310 12TB HAT3310-12T",
+      "brand": "Synology",
+      "spec": "12TB | 3.5 inch | SATA",
+      "price": 15790000
     }
   ]
 }
