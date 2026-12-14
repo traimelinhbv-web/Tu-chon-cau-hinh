@@ -272,12 +272,16 @@
                     <div class="flex flex-wrap items-center gap-1.5">
                         <button type="button" onclick="moveActiveCategory(-1)" title="Đưa danh mục hiện tại lên trước" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold transition">← Lên trước</button>
                         <button type="button" onclick="moveActiveCategory(1)" title="Đưa danh mục hiện tại xuống sau" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold transition">Xuống sau →</button>
+                        <button type="button" onclick="openClassifyModal()" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/30 font-semibold transition">🏷️ Sửa phân loại</button>
                         <button type="button" onclick="openAddCategoryModal()" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/30 font-semibold transition">+ Thêm danh mục</button>
                         <button type="button" onclick="openEditCategoryModal()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 font-semibold transition">✏️ Sửa danh mục</button>
                         <button type="button" onclick="deleteActiveCategory()" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 font-semibold transition">🗑️ Xóa danh mục</button>
                     </div>
                 </div>
             </div>
+
+            <!-- Brand / Size Filters -->
+            <div id="filter-bar" class="hidden bg-[#131a2a]/80 border border-slate-800/90 rounded-2xl p-3 flex flex-col gap-2.5"></div>
 
             <!-- Parts List -->
             <div id="parts-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -668,12 +672,28 @@
         </div>
     </div>
 
-    <!-- Edit Part Modal (Shop Mode) -->
-    <div id="edit-part-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-[#131a2a] border border-slate-700 rounded-2xl max-w-md w-full p-5 shadow-2xl">
-            <h3 class="text-lg font-bold text-white mb-4">Sửa Tên &amp; Chi Tiết Linh Kiện</h3>
+    <!-- Edit Part Modal (Shop Mode): sửa tất cả -->
+    <div id="edit-part-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-[#131a2a] border border-slate-700 rounded-2xl max-w-md w-full p-5 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
+            <h3 class="text-lg font-bold text-white mb-1">✏️ Sửa Tất Cả Thông Tin Linh Kiện</h3>
+            <p class="text-xs text-slate-400 mb-4">Đổi danh mục, hãng, kích thước, tên, thông số, giá và ảnh trong một chỗ.</p>
             <input type="hidden" id="edit-part-id">
             <div class="flex flex-col gap-3">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs text-slate-400">Danh mục</label>
+                        <select id="edit-part-cat" onchange="syncEditPartAttrRows()" class="w-full mt-1 bg-[#0b0f19] border border-slate-700 focus:border-cyan-500 rounded-xl px-3 py-2 text-sm text-white outline-none"></select>
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-400">Hãng (để trống = tự nhận)</label>
+                        <input type="text" id="edit-part-brand" list="brand-datalist" class="w-full mt-1 bg-[#0b0f19] border border-slate-700 focus:border-cyan-500 rounded-xl px-3 py-2 text-sm text-white outline-none">
+                        <datalist id="brand-datalist"></datalist>
+                    </div>
+                </div>
+                <div>
+                    <label class="text-xs text-slate-400">Kích thước màn hình</label>
+                    <select id="edit-part-size" class="w-full mt-1 bg-[#0b0f19] border border-slate-700 focus:border-cyan-500 rounded-xl px-3 py-2 text-sm text-white outline-none"></select>
+                </div>
                 <div>
                     <label class="text-xs text-slate-400">Tên linh kiện</label>
                     <input type="text" id="edit-part-name" class="w-full mt-1 bg-[#0b0f19] border border-slate-700 focus:border-cyan-500 rounded-xl px-3 py-2 text-sm text-white outline-none">
@@ -686,10 +706,61 @@
                     <label class="text-xs text-slate-400">Giá bán (VNĐ)</label>
                     <input type="number" id="edit-part-price" step="10000" class="w-full mt-1 bg-[#0b0f19] border border-slate-700 focus:border-cyan-500 rounded-xl px-3 py-2 text-sm text-white outline-none">
                 </div>
+                <div id="edit-attr-vga" class="hidden">
+                    <label class="text-xs text-slate-400">Số quạt card (hình mô phỏng)</label>
+                    <select id="edit-part-fans" class="w-full mt-1 bg-[#0b0f19] border border-slate-700 focus:border-cyan-500 rounded-xl px-3 py-2 text-sm text-white outline-none"><option value="2">2 quạt</option><option value="3">3 quạt</option></select>
+                </div>
+                <div id="edit-attr-case" class="hidden">
+                    <label class="text-xs text-slate-400">Kiểu vỏ case (hình mô phỏng)</label>
+                    <select id="edit-part-theme" class="w-full mt-1 bg-[#0b0f19] border border-slate-700 focus:border-cyan-500 rounded-xl px-3 py-2 text-sm text-white outline-none"><option value="dark">Đen</option><option value="white">Trắng</option><option value="aquarium">Bể cá</option></select>
+                </div>
+                <div id="edit-attr-cooler" class="hidden">
+                    <label class="text-xs text-slate-400">Loại tản (hình mô phỏng)</label>
+                    <select id="edit-part-type" class="w-full mt-1 bg-[#0b0f19] border border-slate-700 focus:border-cyan-500 rounded-xl px-3 py-2 text-sm text-white outline-none"><option value="air">Tản khí</option><option value="aio">Tản nước AIO</option></select>
+                </div>
+                <div>
+                    <label class="text-xs text-slate-400">Ảnh linh kiện (dán link hoặc tải ảnh)</label>
+                    <div class="flex items-center gap-2 mt-1">
+                        <input type="text" id="edit-part-img-url" placeholder="https://..." class="flex-1 bg-[#0b0f19] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                        <label class="cursor-pointer px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-cyan-400 border border-slate-700 shrink-0">
+                            Tải ảnh
+                            <input type="file" accept="image/*" class="hidden" onchange="handleEditPartImageUpload(this)">
+                        </label>
+                    </div>
+                    <div class="flex items-center gap-2 mt-2">
+                        <img id="edit-part-img-preview" class="hidden w-16 h-16 object-cover rounded-lg border border-slate-700">
+                        <button type="button" onclick="clearEditPartImage()" class="px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-[11px] text-rose-400 border border-rose-500/20">Xóa ảnh</button>
+                    </div>
+                </div>
             </div>
             <div class="flex justify-end gap-2 mt-5">
                 <button onclick="closeEditPartModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold">Hủy</button>
                 <button onclick="saveEditedPart()" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-600 text-white text-sm font-bold">Lưu thay đổi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Classify Modal (Shop Mode): sửa phân loại -->
+    <div id="classify-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-[#131a2a] border border-slate-700 rounded-2xl max-w-lg w-full p-5 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
+            <h3 class="text-lg font-bold text-white mb-1">🏷️ Sửa Phân Loại</h3>
+            <p id="classify-cat-label" class="text-xs text-cyan-300 mb-3"></p>
+            <div class="mb-4">
+                <div class="text-xs font-bold text-slate-200 mb-1.5">Hãng trong danh mục này</div>
+                <p class="text-[11px] text-slate-400 mb-2">Gõ tên mới vào ô để đổi tên hãng cho tất cả linh kiện của hãng đó. Gõ trùng tên hãng khác là gộp hai hãng làm một.</p>
+                <div id="classify-brands" class="flex flex-col gap-1.5"></div>
+            </div>
+            <div class="mb-4">
+                <div class="text-xs font-bold text-slate-200 mb-1.5">Các mốc kích thước màn hình (inch)</div>
+                <p class="text-[11px] text-slate-400 mb-2">Ngăn cách bằng dấu phẩy. Màn hình tự xếp vào mốc gần nhất, ví dụ 23.8 inch vào mốc 24.</p>
+                <input type="text" id="classify-size-input" placeholder="22, 24, 27, 32, 34, 43" class="w-full mt-1 bg-[#0b0f19] border border-slate-700 focus:border-cyan-500 rounded-xl px-3 py-2 text-sm text-white outline-none">
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-5">
+                <button type="button" onclick="resetClassifyAuto()" class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-semibold">Đặt lại phân loại tự động</button>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeClassifyModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold">Hủy</button>
+                    <button type="button" onclick="saveClassifyModal()" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-600 text-white text-sm font-bold">Lưu phân loại</button>
+                </div>
             </div>
         </div>
     </div>
@@ -828,6 +899,779 @@
         ];
         let CATEGORIES = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
 
+        const SEED_MONITORS_V1 = [
+            {
+                "id": "monitor-n1",
+                "cat": "monitor",
+                "name": "Màn Hình EDRA EGM22F100H",
+                "spec": "21.5 inch | IPS | FHD | 5ms | 100Hz",
+                "price": 1380000
+            },
+            {
+                "id": "monitor-n2",
+                "cat": "monitor",
+                "name": "Màn hình di động EDRA EPM16F60S",
+                "spec": "15.6 inch | IPS | FHD | 60Hz",
+                "price": 1490000
+            },
+            {
+                "id": "monitor-n3",
+                "cat": "monitor",
+                "name": "Màn Hình ViewSonic VA2215-H",
+                "spec": "21.5 inch | FHD | VA | 100Hz | 4ms | ViewMode",
+                "price": 1580000
+            },
+            {
+                "id": "monitor-n4",
+                "cat": "monitor",
+                "name": "Màn Hình AOC 22B40HM",
+                "spec": "21.5 inch | VA | FHD | 120Hz | 1ms",
+                "price": 1580000
+            },
+            {
+                "id": "monitor-n5",
+                "cat": "monitor",
+                "name": "Màn Hình MSI PRO MP225 E12VL",
+                "spec": "21.45 inch | VA | FHD | 120Hz | 1ms",
+                "price": 1630000
+            },
+            {
+                "id": "monitor-n6",
+                "cat": "monitor",
+                "name": "Màn Hình ViewSonic VA2214-H",
+                "spec": "21.5 inch | IPS | FHD | 100Hz | 4ms",
+                "price": 1700000
+            },
+            {
+                "id": "monitor-n7",
+                "cat": "monitor",
+                "name": "Màn Hình Gaming EDRA EGM24F144H",
+                "spec": "23.8 inch | IPS | FHD | 144Hz | 1ms",
+                "price": 1690000
+            },
+            {
+                "id": "monitor-n8",
+                "cat": "monitor",
+                "name": "Màn Hình MSI PRO MP242L",
+                "spec": "23.8 inch | IPS | 100Hz | FHD | 1ms",
+                "price": 1850000
+            },
+            {
+                "id": "monitor-n9",
+                "cat": "monitor",
+                "name": "Màn Hình ViewSonic VA2432-H-2",
+                "spec": "23.8 inch | IPS | FHD | 100Hz | 1ms",
+                "price": 1900000
+            },
+            {
+                "id": "monitor-n10",
+                "cat": "monitor",
+                "name": "Màn Hình LG 22U401A-B",
+                "spec": "21.5 inch | VA | FHD | 100Hz | 1ms",
+                "price": 1950000
+            },
+            {
+                "id": "monitor-n11",
+                "cat": "monitor",
+                "name": "Màn Hình AOC 24B36XE",
+                "spec": "23.8 inch | IPS | FHD | 144Hz | 0.5ms",
+                "price": 1950000
+            },
+            {
+                "id": "monitor-n12",
+                "cat": "monitor",
+                "name": "Màn Hình EDRA EGM27F120H",
+                "spec": "27 inch | IPS | FHD | 120Hz | 1ms",
+                "price": 2050000
+            },
+            {
+                "id": "monitor-n13",
+                "cat": "monitor",
+                "name": "Màn Hình Lenovo L24-4e 68C2KAC1VN",
+                "spec": "23.8 inch | IPS | FHD | 100Hz | 4ms",
+                "price": 2050000
+            },
+            {
+                "id": "monitor-n14",
+                "cat": "monitor",
+                "name": "Màn hình Dell E2225HM",
+                "spec": "21.5 inch | VA | FHD | 100Hz- 5ms",
+                "price": 2150000
+            },
+            {
+                "id": "monitor-n15",
+                "cat": "monitor",
+                "name": "Màn Hình Dell SE2225HM",
+                "spec": "21.5 inch | VA | FHD | 100Hz | 5ms",
+                "price": 2150000
+            },
+            {
+                "id": "monitor-n16",
+                "cat": "monitor",
+                "name": "Màn Hình ASUS VY249HG2",
+                "spec": "23.8 inch | IPS | FHD | 144Hz | 1ms",
+                "price": 2150000
+            },
+            {
+                "id": "monitor-n17",
+                "cat": "monitor",
+                "name": "Màn Hình ASUS VA249HG2",
+                "spec": "23.8 inch | IPS | FHD | 144Hz | 1ms",
+                "price": 2150000
+            },
+            {
+                "id": "monitor-n18",
+                "cat": "monitor",
+                "name": "Màn Hình SAMSUNG G3 G31H LS24HG310EEXXV",
+                "spec": "24 inch | IPS | FHD | 144Hz | 1ms",
+                "price": 2250000
+            },
+            {
+                "id": "monitor-n19",
+                "cat": "monitor",
+                "name": "Màn Hình ASUS VA259HGA",
+                "spec": "24.5 inch | IPS | FHD | 120Hz | 1ms | Speaker",
+                "price": 2250000
+            },
+            {
+                "id": "monitor-n20",
+                "cat": "monitor",
+                "name": "Màn Hình LG 24U411A-B",
+                "spec": "23.8 inch | IPS | FHD | 120Hz | 1ms",
+                "price": 2280000
+            },
+            {
+                "id": "monitor-n21",
+                "cat": "monitor",
+                "name": "Màn hình LG 24U411B-B",
+                "spec": "23.8 inch | IPS | FHD | 144Hz | 5ms",
+                "price": 2330000
+            },
+            {
+                "id": "monitor-n22",
+                "cat": "monitor",
+                "name": "Màn Hình ViewSonic VA270-H-2",
+                "spec": "27 inch | IPS | FHD | 100Hz | 1ms",
+                "price": 2330000
+            },
+            {
+                "id": "monitor-n23",
+                "cat": "monitor",
+                "name": "Màn hình Dell Pro E2226H",
+                "spec": "21.5 inch | IPS | FHD | 100Hz | 5ms",
+                "price": 2330000
+            },
+            {
+                "id": "monitor-n24",
+                "cat": "monitor",
+                "name": "Màn Hình SAMSUNG G3 G32H LS24HG320EEXXV",
+                "spec": "24 inch | IPS | FHD | 144Hz | 1ms",
+                "price": 2350000
+            },
+            {
+                "id": "monitor-n25",
+                "cat": "monitor",
+                "name": "Màn hình di động ViewSonic VA1650",
+                "spec": "15.6 inch | FHD | IPS | 60Hz | 7ms | USB-C",
+                "price": 2380000
+            },
+            {
+                "id": "monitor-n26",
+                "cat": "monitor",
+                "name": "Màn Hình Lenovo L27-4e 68CDKAC1VN",
+                "spec": "27 inch | IPS | FHD | 100Hz | 4ms",
+                "price": 2450000
+            },
+            {
+                "id": "monitor-n27",
+                "cat": "monitor",
+                "name": "Màn Hình ViewSonic VA27G1-H",
+                "spec": "27 inch | IPS | FHD | 144Hz | 1ms",
+                "price": 2500000
+            },
+            {
+                "id": "monitor-n28",
+                "cat": "monitor",
+                "name": "Màn Hình MSI PRO MP275 E14L",
+                "spec": "27 inch | IPS | FHD | 144Hz | 1ms | Speaker",
+                "price": 2520000
+            },
+            {
+                "id": "monitor-n29",
+                "cat": "monitor",
+                "name": "Màn Hình SAMSUNG G3 G31H LS27HG310EEXXV",
+                "spec": "27 inch | IPS | FHD | 144Hz | 1ms",
+                "price": 2580000
+            },
+            {
+                "id": "monitor-n30",
+                "cat": "monitor",
+                "name": "Màn Hình Gaming AOC 24G50Z2",
+                "spec": "23.8 inch | IPS | FHD | 260Hz | 0.3ms",
+                "price": 2650000
+            },
+            {
+                "id": "monitor-n31",
+                "cat": "monitor",
+                "name": "Màn Hình ASUS VY279HG2",
+                "spec": "27 inch | IPS | FHD | 144Hz | 1ms",
+                "price": 2650000
+            },
+            {
+                "id": "monitor-n32",
+                "cat": "monitor",
+                "name": "Màn Hình ASUS VA279HG2",
+                "spec": "27 inch | IPS | FHD | 144Hz | 1ms",
+                "price": 2650000
+            },
+            {
+                "id": "monitor-n33",
+                "cat": "monitor",
+                "name": "Màn Hình Di Động ASUS ZenScreen MB16AHVE",
+                "spec": "15.6 inch | IPS | FHD | 60Hz | 5ms | USB Type-C",
+                "price": 2690000
+            },
+            {
+                "id": "monitor-n34",
+                "cat": "monitor",
+                "name": "Màn Hình Dell SE2426H",
+                "spec": "23.8 inch | IPS | FHD | 144Hz | 1ms",
+                "price": 2700000
+            },
+            {
+                "id": "monitor-n35",
+                "cat": "monitor",
+                "name": "Màn Hình Dell Pro 24 E2426H",
+                "spec": "23.8 inch | IPS | FHD | 120Hz | 5ms",
+                "price": 2700000
+            },
+            {
+                "id": "monitor-n36",
+                "cat": "monitor",
+                "name": "Màn Hình Lenovo L27i-4A 67BEKAC1VN",
+                "spec": "27 inch | IPS | FHD | 100Hz | 4ms | speaker",
+                "price": 2750000
+            },
+            {
+                "id": "monitor-n37",
+                "cat": "monitor",
+                "name": "Màn Hình ASUS VA279QG",
+                "spec": "27 inch | IPS | FHD | 120Hz | 1ms | Speaker",
+                "price": 2750000
+            },
+            {
+                "id": "monitor-n38",
+                "cat": "monitor",
+                "name": "Màn Hình MSI MAG 245F X24",
+                "spec": "23.8 inch | IPS | FHD | 240Hz | 0.5ms",
+                "price": 2850000
+            },
+            {
+                "id": "monitor-n39",
+                "cat": "monitor",
+                "name": "Màn Hình LG 27U411B-B",
+                "spec": "27 inch | FHD | IPS | 144Hz | HDR10",
+                "price": 2900000
+            },
+            {
+                "id": "monitor-n40",
+                "cat": "monitor",
+                "name": "Màn Hình Gaming LG UltraGear 25G523B-B",
+                "spec": "24.4 inch | IPS | FHD | 200Hz | 1ms",
+                "price": 2950000
+            },
+            {
+                "id": "monitor-n41",
+                "cat": "monitor",
+                "name": "Màn Hình Gaming ViewSonic VX24G31A",
+                "spec": "24 inch | IPS | FHD | 280Hz | 1ms",
+                "price": 2950000
+            },
+            {
+                "id": "monitor-n42",
+                "cat": "monitor",
+                "name": "Màn Hình Gaming AOC 25G50Z",
+                "spec": "24.5 inch | Fast IPS | FHD | 300Hz | 0.3ms",
+                "price": 2950000
+            },
+            {
+                "id": "monitor-n43",
+                "cat": "monitor",
+                "name": "Màn Hình SAMSUNG G3 G32H LS27HG320EEXXV",
+                "spec": "27 inch | IPS | FHD | 144Hz | 1ms",
+                "price": 3050000
+            },
+            {
+                "id": "monitor-n44",
+                "cat": "monitor",
+                "name": "Màn Hình Dell Pro E2425HSM",
+                "spec": "23.8 inch | IPS | FHD | 100Hz | 5ms | speaker",
+                "price": 3250000
+            },
+            {
+                "id": "monitor-n45",
+                "cat": "monitor",
+                "name": "Màn hình Gaming ASUS TUF VG279Q5R",
+                "spec": "27 inch | IPS | FHD | 200Hz | 0.3ms | Speaker",
+                "price": 3290000
+            },
+            {
+                "id": "monitor-n46",
+                "cat": "monitor",
+                "name": "Màn Hình MSI MAG 272F X24",
+                "spec": "27 inch | IPS | FHD | 240Hz | 0.5ms",
+                "price": 3300000
+            },
+            {
+                "id": "monitor-n47",
+                "cat": "monitor",
+                "name": "Màn Hình AOC 27G50Z",
+                "spec": "27 inch | IPS | FHD | 260Hz | 0.3ms",
+                "price": 3350000
+            },
+            {
+                "id": "monitor-n48",
+                "cat": "monitor",
+                "name": "Màn Hình Gaming ViewSonic VX2536A",
+                "spec": "24.5 inch | IPS | FHD | 320Hz | 0.5ms",
+                "price": 3350000
+            },
+            {
+                "id": "monitor-n49",
+                "cat": "monitor",
+                "name": "Màn Hình Dell Pro E2726HS",
+                "spec": "27.0 inch | IPS | FHD | 100Hz | 5ms -speaker",
+                "price": 3350000
+            },
+            {
+                "id": "monitor-n50",
+                "cat": "monitor",
+                "name": "Màn Hình Dell SE2725HG",
+                "spec": "27 inch | IPS | FHD | 200Hz | 1ms",
+                "price": 3500000
+            },
+            {
+                "id": "monitor-n51",
+                "cat": "monitor",
+                "name": "Màn Hình AOC Q27B36X",
+                "spec": "27 inch | IPS | 2K | 144Hz | 0.5ms",
+                "price": 3450000
+            },
+            {
+                "id": "monitor-n52",
+                "cat": "monitor",
+                "name": "Màn Hình ViewSonic VA2708-2K-MHD",
+                "spec": "27 inch | IPS | 2K | 100Hz | 1ms- Speaker",
+                "price": 3520000
+            },
+            {
+                "id": "monitor-n53",
+                "cat": "monitor",
+                "name": "Màn hình Dell E2725HM",
+                "spec": "27 inch | IPS | FHD | 100Hz- 5ms",
+                "price": 3500000
+            },
+            {
+                "id": "monitor-n54",
+                "cat": "monitor",
+                "name": "Màn Hình Dell 27 SE2726H",
+                "spec": "27 inch | IPS | FHD | 144Hz | 1ms",
+                "price": 3520000
+            },
+            {
+                "id": "monitor-n55",
+                "cat": "monitor",
+                "name": "Màn Hình Gaming LG UltraGear 27G523B-B",
+                "spec": "27 inch | IPS | FHD | 200Hz | 1ms",
+                "price": 3550000
+            },
+            {
+                "id": "monitor-n56",
+                "cat": "monitor",
+                "name": "Màn hình Lenovo LOQ 27Q-10 68F3GACBVN",
+                "spec": "27 inch | IPS | 2K | 180Hz | 0.5ms",
+                "price": 3800000
+            },
+            {
+                "id": "monitor-n57",
+                "cat": "monitor",
+                "name": "Màn Hình LG 24U631A-B",
+                "spec": "23.8 inch | IPS | 2K | 100Hz | 5ms",
+                "price": 3900000
+            },
+            {
+                "id": "monitor-n58",
+                "cat": "monitor",
+                "name": "Màn Hình AOC Gaming Q27G40HE",
+                "spec": "27 inch | IPS | 2K | 210Hz | 1ms",
+                "price": 4150000
+            },
+            {
+                "id": "monitor-n59",
+                "cat": "monitor",
+                "name": "Màn Hình Gaming MSI MAG 275QF E21",
+                "spec": "27 inch | IPS | 210Hz | 0.5ms | 2K",
+                "price": 4250000
+            },
+            {
+                "id": "monitor-n60",
+                "cat": "monitor",
+                "name": "Màn Hình LG 27U631A-B",
+                "spec": "27 inch | IPS | 2K | 100Hz | 5ms | USB Type C",
+                "price": 4300000
+            },
+            {
+                "id": "monitor-n61",
+                "cat": "monitor",
+                "name": "Màn Hình Gaming SAMSUNG Odyssey G5 G50F LS27FG502EEXXV",
+                "spec": "27 inch | IPS | 2K | 180Hz | 1ms",
+                "price": 4300000
+            },
+            {
+                "id": "monitor-n62",
+                "cat": "monitor",
+                "name": "Màn Hình Gaming SAMSUNG Odyssey G5 G55C LS27CG552EEXXV",
+                "spec": "27.0 inch | 2K | VA | 165Hz | 1ms | FreeSync | HDR10 | Curved",
+                "price": 4300000
+            },
+            {
+                "id": "monitor-n63",
+                "cat": "monitor",
+                "name": "Màn Hình Gaming ViewSonic VX2758A-2K-PRO-4",
+                "spec": "27 inch | IPS | 2K | 180Hz | 1ms",
+                "price": 4480000
+            },
+            {
+                "id": "monitor-n64",
+                "cat": "monitor",
+                "name": "Màn Hình LG UltraWide 29U531A-W",
+                "spec": "29 inch | IPS | WFHD | 100Hz | 5ms | USB TypeC | Speaker",
+                "price": 4450000
+            },
+            {
+                "id": "monitor-n65",
+                "cat": "monitor",
+                "name": "Màn Hình Dell Pro P2426H",
+                "spec": "24 inch | IPS | FHD | 120Hz | 5ms",
+                "price": 4450000
+            },
+            {
+                "id": "monitor-n66",
+                "cat": "monitor",
+                "name": "Màn Hình Gaming SAMSUNG Odyssey G4 G40H LS27HG400EEXXV",
+                "spec": "27 inch | IPS | FHD | 1ms | 300Hz",
+                "price": 4450000
+            },
+            {
+                "id": "monitor-n67",
+                "cat": "monitor",
+                "name": "Màn Hình Gaming AOC Q27G42ZE",
+                "spec": "27 inch | IPS | 2K | 260Hz | 0.3ms",
+                "price": 4550000
+            },
+            {
+                "id": "monitor-n68",
+                "cat": "monitor",
+                "name": "Màn hình ViewSonic VX3276-MHD-3 31.5 inch FHD IPS",
+                "spec": "Màn hình chính hãng",
+                "price": 4750000
+            },
+            {
+                "id": "monitor-n69",
+                "cat": "monitor",
+                "name": "Màn Hình Đồ Họa ASUS ProArt PA248QFV",
+                "spec": "24.1 inch | IPS | WUXGA | 100Hz | 5ms | Speaker",
+                "price": 4900000
+            },
+            {
+                "id": "monitor-n70",
+                "cat": "monitor",
+                "name": "Màn Hình Gaming LG UltraGear 27G550B-B",
+                "spec": "27 inch | IPS | FHD | 300Hz | 1ms",
+                "price": 4900000
+            },
+            {
+                "id": "monitor-n71",
+                "cat": "monitor",
+                "name": "Màn Hình Dell UltraSharp U2424H",
+                "spec": "23.8 inch | FHD | IPS | 120Hz | 5ms | DRR | TMDS | USB TypeC",
+                "price": 5150000
+            },
+            {
+                "id": "monitor-n72",
+                "cat": "monitor",
+                "name": "Màn Hình LG UltraGear G6 27G610A-B",
+                "spec": "27 inch | IPS | 2K | 200Hz | 1ms",
+                "price": 5150000
+            },
+            {
+                "id": "monitor-n73",
+                "cat": "monitor",
+                "name": "Màn Hình Đồ Họa LG UltraFine 27U711B-B",
+                "spec": "27 inch | IPS | 4K | 60Hz | 5ms",
+                "price": 5350000
+            },
+            {
+                "id": "monitor-n74",
+                "cat": "monitor",
+                "name": "Màn Hình Dell Pro P2426HE",
+                "spec": "24 inch | IPS | FHD | 120Hz | 5ms | USB C | LAN",
+                "price": 5350000
+            },
+            {
+                "id": "monitor-n75",
+                "cat": "monitor",
+                "name": "Màn Hình Dell Pro P2726H",
+                "spec": "27 inch | IPS | FHD | 120Hz | 5ms",
+                "price": 5600000
+            },
+            {
+                "id": "monitor-n76",
+                "cat": "monitor",
+                "name": "Màn Hình Gaming ViewSonic VX2758A-2K-PRO-3",
+                "spec": "27 inch | IPS | 2K | 1ms | 240Hz",
+                "price": 5600000
+            },
+            {
+                "id": "monitor-n77",
+                "cat": "monitor",
+                "name": "Màn Hình Gaming SAMSUNG Odyssey G5 G55H LS32HG552EEXXV",
+                "spec": "32.0 inch | 2K | VA | 180Hz | 1ms | FreeSync | HDR10 | Cong",
+                "price": 5900000
+            },
+            {
+                "id": "monitor-n78",
+                "cat": "monitor",
+                "name": "Màn hình cảm ứng hồng ngoại ViewSonic TD2223-2",
+                "spec": "21.5 inch | VA | FHD | 75Hz | 6.5ms",
+                "price": 6190000
+            },
+            {
+                "id": "monitor-n79",
+                "cat": "monitor",
+                "name": "Màn Hình Gaming AOC 25G4K",
+                "spec": "24.5 inch | IPS | FHD | 0.3ms | 420Hz",
+                "price": 6150000
+            },
+            {
+                "id": "monitor-n80",
+                "cat": "monitor",
+                "name": "Màn Hình Dell Pro 24 Plus P2425D",
+                "spec": "23.8 inch | IPS | 2K | 100Hz | 5ms",
+                "price": 6350000
+            },
+            {
+                "id": "monitor-n81",
+                "cat": "monitor",
+                "name": "Màn Hình Dell UltraSharp U2424HE",
+                "spec": "23.8 inch | FHD | IPS | 120Hz | 5ms | DRR | TMDS | USB TypeC | Network RJ45",
+                "price": 6400000
+            },
+            {
+                "id": "monitor-n82",
+                "cat": "monitor",
+                "name": "Màn hình Dell P2725D",
+                "spec": "27 inch | IPS | QHD | 100Hz- 5ms",
+                "price": 6500000
+            },
+            {
+                "id": "monitor-n83",
+                "cat": "monitor",
+                "name": "Màn hình di động động cảm ứng ViewSonic TD1617A-2K",
+                "spec": "16 inch | WQXGA | 165Hz | 3ms | IPS | Speaker",
+                "price": 6600000
+            },
+            {
+                "id": "monitor-n84",
+                "cat": "monitor",
+                "name": "Màn hình Viewsonic TD2423 23.6 inch FHD VA - Cảm ứng",
+                "spec": "Màn hình chính hãng",
+                "price": 6390000
+            },
+            {
+                "id": "monitor-n85",
+                "cat": "monitor",
+                "name": "Màn Hình Đồ Họa ASUS ProArt PA278QEV",
+                "spec": "27 inch | IPS | 2K | 75Hz | 5ms",
+                "price": 6750000
+            },
+            {
+                "id": "monitor-n86",
+                "cat": "monitor",
+                "name": "Màn Hình ViewSonic VP2766-2K",
+                "spec": "27 inch | 5ms | 2K | 120Hz | Speaker | USB Type-C",
+                "price": 6750000
+            },
+            {
+                "id": "monitor-n87",
+                "cat": "monitor",
+                "name": "Màn Hình SAMSUNG ViewFinity S5 S55GH LS34H550GAEXXV",
+                "spec": "34.0 inch | WQHD | VA | 120Hz | 5ms -màn cong",
+                "price": 6850000
+            },
+            {
+                "id": "monitor-n88",
+                "cat": "monitor",
+                "name": "Màn Hình Dell 27 Plus S2725DSM",
+                "spec": "27 inch | IPS | QHD | 144Hz | 1ms | Speaker",
+                "price": 6950000
+            },
+            {
+                "id": "monitor-n89",
+                "cat": "monitor",
+                "name": "Màn Hình Đồ Họa ViewSonic VA3208-4K-MHD",
+                "spec": "31.5 inch | VA | 60Hz | 4K | 4ms | Speaker",
+                "price": 6950000
+            },
+            {
+                "id": "monitor-n90",
+                "cat": "monitor",
+                "name": "Màn Hình Gaming UltraWide SAMSUNG Odyssey G5 LC34G55TWWEXXV",
+                "spec": "34.0 inch | WQHD | 165Hz | VA | 1ms | FreeSync | HDR10 | Curved",
+                "price": 7200000
+            },
+            {
+                "id": "monitor-n91",
+                "cat": "monitor",
+                "name": "Màn Hình ViewSonic VX3480-2K-PRO",
+                "spec": "34 inch | UWQHD | VA | 165Hz | 1ms",
+                "price": 7590000
+            },
+            {
+                "id": "monitor-n92",
+                "cat": "monitor",
+                "name": "Màn Hình LG UltraFine 27U730B-B",
+                "spec": "27 inch | 4K | IPS | 60Hz | 5ms",
+                "price": 7850000
+            },
+            {
+                "id": "monitor-n93",
+                "cat": "monitor",
+                "name": "Màn Hình Đồ Họa ASUS ProArt PA278QGV",
+                "spec": "27 inch | IPS | 2K | 120Hz | 5ms | Speaker",
+                "price": 7900000
+            },
+            {
+                "id": "monitor-n94",
+                "cat": "monitor",
+                "name": "Màn Hình thông minh SAMSUNG LS32FM701UEXXV",
+                "spec": "32 inch | VA | 4K | 60Hz | 4ms | Speaker | màu trắng",
+                "price": 7900000
+            },
+            {
+                "id": "monitor-n95",
+                "cat": "monitor",
+                "name": "Màn hình kép di động 14 inch VG1457",
+                "spec": "14 inch | IPS | WUXGA | 60Hz | 16ms",
+                "price": 7950000
+            },
+            {
+                "id": "monitor-n96",
+                "cat": "monitor",
+                "name": "Màn Hình Gaming LG UltraGear 34G600A-B",
+                "spec": "34 inch | VA | WQHD | 160Hz | 1ms | Speaker",
+                "price": 8150000
+            },
+            {
+                "id": "monitor-n97",
+                "cat": "monitor",
+                "name": "Màn Hình Đồ Họa SAMSUNG ViewFinity S8 LS32B800PXEXXV",
+                "spec": "32.0 inch | 4K | IPS | 60Hz | 5ms | USB TypeC | Network RJ45",
+                "price": 8650000
+            },
+            {
+                "id": "monitor-n98",
+                "cat": "monitor",
+                "name": "Màn Hình Dell UltraSharp U2724D",
+                "spec": "27.0 inch | 2K | IPS | 120Hz | 5ms | TMDS | VRR | USB TypeC",
+                "price": 9350000
+            },
+            {
+                "id": "monitor-n99",
+                "cat": "monitor",
+                "name": "Màn Hình thông minh SAMSUNG M7 M70D LS43FM702UEXXV",
+                "spec": "43 inch | VA | 4K | 60Hz | 4ms | Speaker",
+                "price": 9990000
+            },
+            {
+                "id": "monitor-n100",
+                "cat": "monitor",
+                "name": "Màn Hình Gaming SAMSUNG Odyssey G5 G50SF LS27FG502SEXXV",
+                "spec": "27 inch | OLED | 2K | 0.03ms | 180Hz",
+                "price": 10590000
+            },
+            {
+                "id": "monitor-n101",
+                "cat": "monitor",
+                "name": "Màn Hình Dell Pro 27 Plus P2725QE",
+                "spec": "27 inch | 4K | 100Hz | 5ms | IPS",
+                "price": 10650000
+            },
+            {
+                "id": "monitor-n102",
+                "cat": "monitor",
+                "name": "Màn hình MSI MAG 272QP QD-OLED X24",
+                "spec": "26.5 inch | QD OLED | 2K | 240Hz | 0.03ms | USB TypeC",
+                "price": 11450000
+            },
+            {
+                "id": "monitor-n103",
+                "cat": "monitor",
+                "name": "Màn Hình Dell UltraSharp U2724DE",
+                "spec": "27.0 inch | 2K | IPS | 120Hz | 5ms | USB TypeC | Network RJ45 | Thunderbolt4",
+                "price": 11600000
+            },
+            {
+                "id": "monitor-n104",
+                "cat": "monitor",
+                "name": "Màn Hình Gaming SAMSUNG Odyssey G6 G61SH LS27HG612SEXXV",
+                "spec": "27 inch | OLED | 2K | 240Hz | 0.03ms",
+                "price": 11830000
+            },
+            {
+                "id": "monitor-n105",
+                "cat": "monitor",
+                "name": "Màn hình Gaming ASUS ROG Strix OLED XG27AQDMG",
+                "spec": "27 inch | QHD | OLED | 240Hz | G-SYNC | DisplayHDR 400",
+                "price": 13900000
+            },
+            {
+                "id": "monitor-n106",
+                "cat": "monitor",
+                "name": "Màn Hình Dell PRO P3225QE",
+                "spec": "31.5 inch | 4K | IPS | 100Hz | 5ms",
+                "price": 14600000
+            },
+            {
+                "id": "monitor-n107",
+                "cat": "monitor",
+                "name": "Màn Hình Dell UltraSharp U3425WE",
+                "spec": "34.14 inch | IPS | QHD | 5ms | 120Hz",
+                "price": 22400000
+            },
+            {
+                "id": "monitor-n108",
+                "cat": "monitor",
+                "name": "Màn hình gaming LG UltraGear 27GX704A-B",
+                "spec": "26.5 inch | OLED | QHD | 240Hz | 0.03ms",
+                "price": 13900000
+            },
+            {
+                "id": "monitor-n109",
+                "cat": "monitor",
+                "name": "Màn hình Gaming ASUS ROG Strix OLED XG27AQWMG",
+                "spec": "26.5 inch | Tandem WOLED | 2K | 280Hz | 0.03ms",
+                "price": 15950000
+            },
+            {
+                "id": "monitor-n110",
+                "cat": "monitor",
+                "name": "Màn Hình Gaming SAMSUNG Odyssey OLED G6 G60SD LS27DG602SEXXV",
+                "spec": "27 inch | OLED | 2K | 360hz | 0.03ms",
+                "price": 16000000
+            }
+        ];
+
         const DEFAULT_PARTS = [
             // CPU
             { id: 'cpu-1', cat: 'cpu', name: 'Intel Core i3 12100F Tray', spec: '4 Nhân 8 Luồng | Up to 4.3GHz | LGA1700', price: 2150000 },
@@ -886,9 +1730,7 @@
             { id: 'cooler-3', cat: 'cooler', name: 'Tản Nước AIO DeepCool LE520 240mm', spec: 'Radiator 240mm | 2 Fan ARGB | Bơm êm ái', price: 1750000, type: 'aio' },
 
             // Monitor
-            { id: 'monitor-1', cat: 'monitor', name: 'Màn Hình 24 inch FHD 100Hz IPS', spec: '23.8" Full HD | Tấm nền IPS | 100Hz | Viền mỏng', price: 2450000 },
-            { id: 'monitor-2', cat: 'monitor', name: 'Màn Hình Gaming 24 inch 180Hz IPS', spec: '24" FHD | 180Hz | 1ms | HDR10 | Phù hợp FPS', price: 3390000 },
-            { id: 'monitor-3', cat: 'monitor', name: 'Màn Hình Đồ Họa 27 inch 2K IPS', spec: '27" QHD 2560x1440 | IPS | Chuẩn màu sắc nét', price: 5490000 },
+            ...SEED_MONITORS_V1,
 
             // Keyboard
             { id: 'keyboard-1', cat: 'keyboard', name: 'Bàn Phím Cơ Gaming LED RGB', spec: 'Switch cơ êm/nảy | Keycap bền | LED RGB nhiều chế độ', price: 590000 },
@@ -960,12 +1802,18 @@
             }
         ];
 
+        let seedsApplied = [];
         let partsDB = [];
         let samplePCs = [];
         let selectedBuild = {};
         let cardQtyMap = {};
         let activeCategory = 'cpu';
         let partSortMode = 'custom';
+        let activeBrand = 'all';
+        let activeSize = 'all';
+        let sizeGroups = [22, 24, 27, 32, 34, 43];
+        let _filterBrands = [];
+        let editPartImg = '';
         let draggedCategoryId = null;
         let draggedPartId = null;
         let isShopMode = false;
@@ -1004,6 +1852,17 @@
         let hasLocalUserData = false;
         let lastManualImportAt = 0;
         let newPartUploadedBase64 = '';
+
+        function applySeeds() {
+            if (!Array.isArray(seedsApplied)) seedsApplied = [];
+            if (seedsApplied.includes('monitors-v1')) return false;
+            const have = new Set(partsDB.map(p => p.id));
+            let added = 0;
+            SEED_MONITORS_V1.forEach(p => { if (!have.has(p.id)) { partsDB.push({ ...p }); added++; } });
+            seedsApplied.push('monitors-v1');
+            try { localStorage.setItem('dcnam_seeds', JSON.stringify(seedsApplied)); } catch (e) {}
+            return added > 0;
+        }
 
         function setSyncBadge(text) {
             const el = document.getElementById('sync-status-badge');
@@ -1110,6 +1969,10 @@
             } catch (e) {
                 partsDB = JSON.parse(JSON.stringify(DEFAULT_PARTS));
             }
+
+            try { seedsApplied = JSON.parse(localStorage.getItem('dcnam_seeds') || '[]'); } catch (e) { seedsApplied = []; }
+            try { sizeGroups = normalizeSizeGroups(JSON.parse(localStorage.getItem('dcnam_size_groups') || 'null')); } catch (e) { sizeGroups = [22, 24, 27, 32, 34, 43]; }
+            if (applySeeds()) savePartsToStorage();
 
             hasLocalUserData = Boolean(
                 localStorage.getItem('dcnam_parts_db') ||
@@ -1301,6 +2164,8 @@
                 brand: brandInfo,
                 categories: CATEGORIES,
                 samplePCs: samplePCs,
+                seedsApplied: seedsApplied,
+                sizeGroups: sizeGroups,
                 parts: compactParts
             };
         }
@@ -1445,6 +2310,9 @@
             }
 
             partsDB = record.parts;
+            seedsApplied = Array.isArray(record.seedsApplied) ? record.seedsApplied.slice() : [];
+            applySeeds();
+            if (Array.isArray(record.sizeGroups) && record.sizeGroups.length) { sizeGroups = normalizeSizeGroups(record.sizeGroups); saveSizeGroups(); }
             if (Array.isArray(record.categories) && record.categories.length > 0) {
                 CATEGORIES = record.categories;
                 if (!CATEGORIES.some(c => c.id === activeCategory)) {
@@ -2203,6 +3071,8 @@
         function switchCategory(catId) {
             if (isShopMode) commitVisiblePriceInputs();
             activeCategory = catId;
+            activeBrand = 'all';
+            activeSize = 'all';
             renderCategoryTabs();
             renderPartsList();
         }
@@ -2213,15 +3083,140 @@
             container.scrollBy({ left: offset, behavior: 'smooth' });
         }
 
+        const BRAND_LIST = [
+            ['EDRA','EDRA'],['ViewSonic','ViewSonic'],['AOC','AOC'],['MSI','MSI'],['LG','LG'],['Lenovo','Lenovo'],['Dell','Dell'],
+            ['ASUS','ASUS'],['SAMSUNG','Samsung'],['Intel','Intel'],['AMD','AMD'],['Kingston','Kingston'],['Corsair','Corsair'],
+            ['G.Skill','G.Skill'],['Western Digital','Western Digital'],['WD','Western Digital'],['Seagate','Seagate'],['Xigmatek','Xigmatek'],
+            ['Jonsbo','Jonsbo'],['Thermalright','Thermalright'],['DeepCool','DeepCool'],['GIGABYTE','GIGABYTE'],['Zotac','Zotac'],
+            ['ID-Cooling','ID-Cooling'],['ID Cooling','ID-Cooling'],['VSP','VSP'],['Kenoo','Kenoo'],['Lexar','Lexar'],['Hiksemi','Hiksemi'],
+            ['Dato','Dato'],['TeamGroup','TeamGroup'],['ASRock','ASRock'],['NVIDIA','NVIDIA'],['Logitech','Logitech'],['Razer','Razer'],
+            ['Acer','Acer'],['HP','HP'],['Apple','Apple']
+        ];
+        const BRAND_REGEXES = BRAND_LIST.map(([key, label]) => [new RegExp('(^|[^A-Za-z0-9])' + key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z0-9])', 'i'), label]);
+
+        function escapeHtml(str) {
+            return String(str == null ? '' : str).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        }
+
+        function getBrand(p) {
+            if (p.brand && String(p.brand).trim()) return String(p.brand).trim();
+            const text = p.name || '';
+            let best = null;
+            BRAND_REGEXES.forEach(([re, label]) => {
+                const m = re.exec(text);
+                if (m && (best === null || m.index < best.idx)) best = { idx: m.index, label };
+            });
+            return best ? best.label : 'Khác';
+        }
+
+        function getSizeKey(p) {
+            if (p.size) return String(p.size);
+            if (p.cat !== 'monitor') return '';
+            const m = /(\d{2}(?:\.\d+)?)\s*(?:inch|")/i.exec((p.spec || '') + ' ' + (p.name || ''));
+            if (!m) return '';
+            const n = parseFloat(m[1]);
+            if (!Number.isFinite(n)) return '';
+            if (n < 20) return 'mobile';
+            let best = null, bestDiff = Infinity;
+            sizeGroups.forEach(g => {
+                const d = Math.abs(g - n);
+                if (d < bestDiff) { bestDiff = d; best = g; }
+            });
+            return best === null ? '' : String(best);
+        }
+
+        function sizeLabel(key) {
+            if (key === 'mobile') return 'Di động (≤16")';
+            if (key === 'none') return 'Chưa rõ';
+            return key + ' inch';
+        }
+
+        function saveSizeGroups() {
+            try { localStorage.setItem('dcnam_size_groups', JSON.stringify(sizeGroups)); } catch (e) {}
+        }
+
+        function normalizeSizeGroups(arr) {
+            const nums = (Array.isArray(arr) ? arr : []).map(Number).filter(n => Number.isFinite(n) && n >= 10 && n <= 120);
+            const uniq = Array.from(new Set(nums)).sort((a, b) => a - b);
+            return uniq.length ? uniq : [22, 24, 27, 32, 34, 43];
+        }
+
+        function filterChip(active, label, count, onclick) {
+            const cls = active
+                ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold'
+                : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700 font-semibold';
+            return `<button type="button" onclick="${onclick}" class="shrink-0 px-2.5 py-1.5 rounded-xl border text-xs transition ${cls}">${escapeHtml(label)}<span class="ml-1 opacity-70">${count}</span></button>`;
+        }
+
+        function setFilter(kind, idx) {
+            if (kind === 'brand') activeBrand = idx < 0 ? 'all' : (_filterBrands[idx] || 'all');
+            else activeSize = idx === 'all' ? 'all' : idx;
+            renderPartsList();
+        }
+
+        function renderFilterBar(query) {
+            const bar = document.getElementById('filter-bar');
+            if (!bar) return;
+            if (query) { bar.innerHTML = ''; bar.classList.add('hidden'); return; }
+            const inCat = partsDB.filter(p => p.cat === activeCategory);
+            const brandMap = new Map();
+            inCat.forEach(p => { const b = getBrand(p); brandMap.set(b, (brandMap.get(b) || 0) + 1); });
+            _filterBrands = Array.from(brandMap.keys()).sort((a, b) => {
+                if (a === 'Khác') return 1;
+                if (b === 'Khác') return -1;
+                return a.localeCompare(b, 'vi', { sensitivity: 'base' });
+            });
+            if (activeBrand !== 'all' && !brandMap.has(activeBrand)) activeBrand = 'all';
+
+            const sizeMap = new Map();
+            inCat.forEach(p => { const k = getSizeKey(p) || 'none'; sizeMap.set(k, (sizeMap.get(k) || 0) + 1); });
+            const hasSizes = inCat.some(p => getSizeKey(p));
+            const sizeKeys = [];
+            if (hasSizes) {
+                sizeGroups.forEach(g => { if (sizeMap.has(String(g))) sizeKeys.push(String(g)); });
+                Array.from(sizeMap.keys()).forEach(k => { if (!sizeKeys.includes(k) && k !== 'none' && k !== 'mobile') sizeKeys.push(k); });
+                if (sizeMap.has('mobile')) sizeKeys.push('mobile');
+                if (sizeMap.has('none')) sizeKeys.push('none');
+            }
+            if (activeSize !== 'all' && !sizeKeys.includes(activeSize)) activeSize = 'all';
+
+            if (inCat.length === 0 || (_filterBrands.length < 2 && !hasSizes)) {
+                bar.innerHTML = ''; bar.classList.add('hidden'); return;
+            }
+            bar.classList.remove('hidden');
+            let html = '';
+            if (_filterBrands.length >= 2) {
+                html += `<div class="flex items-start gap-2"><span class="shrink-0 pt-1.5 text-[11px] font-bold uppercase tracking-wide text-cyan-300 w-16">Hãng</span><div class="flex flex-wrap gap-1.5">`
+                    + filterChip(activeBrand === 'all', 'Tất cả', inCat.length, 'setFilter(\'brand\', -1)')
+                    + _filterBrands.map((b, i) => filterChip(activeBrand === b, b, brandMap.get(b), `setFilter('brand', ${i})`)).join('')
+                    + `</div></div>`;
+            }
+            if (hasSizes) {
+                html += `<div class="flex items-start gap-2"><span class="shrink-0 pt-1.5 text-[11px] font-bold uppercase tracking-wide text-cyan-300 w-16">Kích thước</span><div class="flex flex-wrap gap-1.5">`
+                    + filterChip(activeSize === 'all', 'Tất cả', inCat.length, 'setFilter(\'size\', \'all\')')
+                    + sizeKeys.map(k => filterChip(activeSize === k, sizeLabel(k), sizeMap.get(k), `setFilter('size', '${k}')`)).join('')
+                    + `</div></div>`;
+            }
+            bar.innerHTML = html;
+        }
+
         function renderPartsList() {
             const container = document.getElementById('parts-list');
             const query = document.getElementById('search-input').value.toLowerCase().trim();
 
+            renderFilterBar(query);
             const filtered = partsDB.filter(p => {
                 if (query) {
                     return p.name.toLowerCase().includes(query) || p.spec.toLowerCase().includes(query);
                 }
-                return p.cat === activeCategory;
+                if (p.cat !== activeCategory) return false;
+                if (activeBrand !== 'all' && getBrand(p) !== activeBrand) return false;
+                if (activeSize !== 'all') {
+                    const k = getSizeKey(p);
+                    if (activeSize === 'none') { if (k) return false; }
+                    else if (k !== activeSize) return false;
+                }
+                return true;
             });
 
             if (partSortMode === 'price_asc') {
@@ -2275,6 +3270,7 @@
                                     <span class="part-top-price text-[11px] font-semibold text-amber-300/90">${formatVND(part.price)}</span>
                                 </div>
                                 <h3 class="font-bold text-sm text-white leading-snug line-clamp-2">${part.name}</h3>
+                                <div class="text-[10px] text-cyan-300/80 mt-0.5">🏷️ ${escapeHtml(getBrand(part))}${getSizeKey(part) ? ' · ' + escapeHtml(sizeLabel(getSizeKey(part))) : ''}</div>
                                 <p class="text-xs text-slate-400 mt-1 line-clamp-2">${part.spec}</p>
                             </div>
                         </div>
@@ -2284,7 +3280,7 @@
                             <button type="button" onclick="movePartOrder('${part.id}', -1)" title="Đưa linh kiện lên trên" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-200 border border-slate-700 transition">↑</button>
                             <button type="button" onclick="movePartOrder('${part.id}', 1)" title="Đưa linh kiện xuống dưới" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-200 border border-slate-700 transition">↓</button>
                             <button onclick="openEditPartModal('${part.id}')" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-[11px] font-semibold text-amber-300 border border-amber-500/30 transition">
-                                ✏️ Sửa tên &amp; chi tiết
+                                ✏️ Sửa tất cả
                             </button>
                             <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-cyan-300 border border-slate-700 transition">
                                 📷 Tải ảnh mẫu
@@ -2495,13 +3491,49 @@
             statusEl.textContent = count === 0 ? 'Chưa chọn linh kiện nào' : `Đang lắp ráp ${count}/${CATEGORIES.length} món`;
         }
 
+        function syncEditPartAttrRows() {
+            const cat = document.getElementById('edit-part-cat').value;
+            document.getElementById('edit-attr-vga').classList.toggle('hidden', cat !== 'vga');
+            document.getElementById('edit-attr-case').classList.toggle('hidden', cat !== 'case');
+            document.getElementById('edit-attr-cooler').classList.toggle('hidden', cat !== 'cooler');
+        }
+
+        function refreshEditPartImgPreview() {
+            const prev = document.getElementById('edit-part-img-preview');
+            const url = document.getElementById('edit-part-img-url').value.trim();
+            const src = url || editPartImg;
+            if (src) { prev.src = src; prev.classList.remove('hidden'); } else { prev.classList.add('hidden'); prev.removeAttribute('src'); }
+        }
+
         function openEditPartModal(partId) {
             const part = partsDB.find(p => p.id === partId);
             if (!part) return;
             document.getElementById('edit-part-id').value = part.id;
+            document.getElementById('edit-part-cat').innerHTML = CATEGORIES.map(c => `<option value="${escapeHtml(c.id)}" ${c.id === part.cat ? 'selected' : ''}>${escapeHtml(c.icon)} ${escapeHtml(c.name)}</option>`).join('');
+            const allBrands = Array.from(new Set(partsDB.map(getBrand))).filter(b => b !== 'Khác').sort((a, b) => a.localeCompare(b, 'vi', { sensitivity: 'base' }));
+            document.getElementById('brand-datalist').innerHTML = allBrands.map(b => `<option value="${escapeHtml(b)}">`).join('');
+            document.getElementById('edit-part-brand').value = part.brand || '';
+            document.getElementById('edit-part-brand').placeholder = 'Tự nhận: ' + getBrand({ ...part, brand: '' });
+            const curSize = part.size ? String(part.size) : 'auto';
+            const sizeOpts = [`<option value="auto" ${curSize === 'auto' ? 'selected' : ''}>Tự động${part.cat === 'monitor' && !part.size && getSizeKey(part) ? ' (' + sizeLabel(getSizeKey(part)) + ')' : ''}</option>`]
+                .concat(sizeGroups.map(g => `<option value="${g}" ${curSize === String(g) ? 'selected' : ''}>${g} inch</option>`))
+                .concat([`<option value="mobile" ${curSize === 'mobile' ? 'selected' : ''}>Di động (≤16")</option>`, `<option value="none" ${curSize === 'none' ? 'selected' : ''}>Không phân loại kích thước</option>`]);
+            if (curSize !== 'auto' && curSize !== 'mobile' && curSize !== 'none' && !sizeGroups.map(String).includes(curSize)) {
+                sizeOpts.push(`<option value="${escapeHtml(curSize)}" selected>${escapeHtml(curSize)} inch</option>`);
+            }
+            document.getElementById('edit-part-size').innerHTML = sizeOpts.join('');
             document.getElementById('edit-part-name').value = part.name || '';
             document.getElementById('edit-part-spec').value = part.spec || '';
             document.getElementById('edit-part-price').value = Number(part.price) || 0;
+            document.getElementById('edit-part-fans').value = String(part.fans || 2);
+            document.getElementById('edit-part-theme').value = part.theme || 'dark';
+            document.getElementById('edit-part-type').value = part.type || 'air';
+            editPartImg = part.img || '';
+            const isHttp = /^https?:/i.test(editPartImg);
+            document.getElementById('edit-part-img-url').value = isHttp ? editPartImg : '';
+            document.getElementById('edit-part-img-url').oninput = refreshEditPartImgPreview;
+            syncEditPartAttrRows();
+            refreshEditPartImgPreview();
             document.getElementById('edit-part-modal').classList.remove('hidden');
             setTimeout(() => document.getElementById('edit-part-name').focus(), 100);
         }
@@ -2510,35 +3542,127 @@
             document.getElementById('edit-part-modal').classList.add('hidden');
         }
 
+        function handleEditPartImageUpload(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            compressImageFile(file, 320, 0.62)
+                .then(function (dataUrl) {
+                    editPartImg = dataUrl;
+                    document.getElementById('edit-part-img-url').value = '';
+                    refreshEditPartImgPreview();
+                })
+                .catch(function () { showToast('Không thể đọc ảnh này!', 'info'); })
+                .finally(function () { input.value = ''; });
+        }
+
+        function clearEditPartImage() {
+            editPartImg = '';
+            document.getElementById('edit-part-img-url').value = '';
+            refreshEditPartImgPreview();
+        }
+
         function saveEditedPart() {
             const partId = document.getElementById('edit-part-id').value;
             const part = partsDB.find(p => p.id === partId);
             if (!part) return;
 
             const nextName = document.getElementById('edit-part-name').value.trim();
-            const nextSpec = document.getElementById('edit-part-spec').value.trim();
-            const nextPrice = parsePriceInput(document.getElementById('edit-part-price').value);
-
             if (!nextName) {
                 showToast('Tên linh kiện không được để trống!', 'info');
                 return;
             }
+            const oldCat = part.cat;
+            const newCat = document.getElementById('edit-part-cat').value || oldCat;
+            const brand = document.getElementById('edit-part-brand').value.trim();
+            const sizeVal = document.getElementById('edit-part-size').value;
+            const url = document.getElementById('edit-part-img-url').value.trim();
 
             part.name = nextName;
-            part.spec = nextSpec || 'Linh kiện chính hãng';
-            part.price = nextPrice;
+            part.spec = document.getElementById('edit-part-spec').value.trim() || 'Linh kiện chính hãng';
+            part.price = parsePriceInput(document.getElementById('edit-part-price').value);
+            part.cat = newCat;
+            if (brand) part.brand = brand; else delete part.brand;
+            if (sizeVal && sizeVal !== 'auto') part.size = sizeVal; else delete part.size;
+            part.img = url || editPartImg || '';
+            if (newCat === 'vga') part.fans = Number(document.getElementById('edit-part-fans').value) || 2;
+            if (newCat === 'case') part.theme = document.getElementById('edit-part-theme').value;
+            if (newCat === 'cooler') part.type = document.getElementById('edit-part-type').value;
 
-            if (selectedBuild[part.cat]?.id === part.id) {
-                const qty = selectedBuild[part.cat].qty || 1;
-                selectedBuild[part.cat] = { ...part, qty };
+            if (oldCat !== newCat && selectedBuild[oldCat]?.id === part.id) {
+                delete selectedBuild[oldCat];
+            } else if (selectedBuild[newCat]?.id === part.id) {
+                const qty = selectedBuild[newCat].qty || 1;
+                selectedBuild[newCat] = { ...part, qty };
             }
 
             savePartsToStorage();
             closeEditPartModal();
+            renderCategoryTabs();
             renderPartsList();
             updateSummary();
-            showToast('Đã cập nhật tên & chi tiết linh kiện!');
+            updateLivePreview();
+            showToast(oldCat !== newCat ? 'Đã lưu và chuyển sang danh mục mới!' : 'Đã lưu thay đổi!');
             scheduleAutoSync(700);
+        }
+
+        function openClassifyModal() {
+            const cat = CATEGORIES.find(c => c.id === activeCategory);
+            document.getElementById('classify-cat-label').textContent = cat ? `Danh mục đang sửa: ${cat.icon} ${cat.name}` : '';
+            const inCat = partsDB.filter(p => p.cat === activeCategory);
+            const brandMap = new Map();
+            inCat.forEach(p => { const b = getBrand(p); brandMap.set(b, (brandMap.get(b) || 0) + 1); });
+            const brands = Array.from(brandMap.keys()).sort((a, b) => a.localeCompare(b, 'vi', { sensitivity: 'base' }));
+            document.getElementById('classify-brands').innerHTML = brands.length
+                ? brands.map(b => `<div class="flex items-center gap-2" data-old="${escapeHtml(b)}">
+                        <span class="w-36 shrink-0 text-xs text-slate-300 truncate">${escapeHtml(b)} <span class="text-slate-500">(${brandMap.get(b)})</span></span>
+                        <span class="text-slate-500">→</span>
+                        <input type="text" value="${escapeHtml(b)}" class="classify-brand-input flex-1 bg-[#0b0f19] border border-slate-700 focus:border-cyan-500 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none">
+                    </div>`).join('')
+                : '<div class="text-xs text-slate-500">Danh mục này chưa có linh kiện.</div>';
+            document.getElementById('classify-size-input').value = sizeGroups.join(', ');
+            document.getElementById('classify-modal').classList.remove('hidden');
+        }
+
+        function closeClassifyModal() {
+            document.getElementById('classify-modal').classList.add('hidden');
+        }
+
+        function saveClassifyModal() {
+            let changed = 0;
+            document.querySelectorAll('#classify-brands [data-old]').forEach(row => {
+                const oldName = row.getAttribute('data-old');
+                const newName = row.querySelector('.classify-brand-input').value.trim();
+                if (!newName || newName === oldName) return;
+                partsDB.forEach(p => {
+                    if (p.cat === activeCategory && getBrand(p) === oldName) { p.brand = newName; changed++; }
+                });
+            });
+            const sizeText = document.getElementById('classify-size-input').value;
+            const nextGroups = normalizeSizeGroups(sizeText.split(/[,;\s]+/).filter(Boolean));
+            const sizeChanged = JSON.stringify(nextGroups) !== JSON.stringify(sizeGroups);
+            sizeGroups = nextGroups;
+            saveSizeGroups();
+            savePartsToStorage();
+            closeClassifyModal();
+            activeBrand = 'all';
+            activeSize = 'all';
+            renderPartsList();
+            showToast(changed || sizeChanged ? 'Đã lưu phân loại!' : 'Không có gì thay đổi', changed || sizeChanged ? 'success' : 'info');
+            if (changed || sizeChanged) scheduleAutoSync(700);
+        }
+
+        function resetClassifyAuto() {
+            let n = 0;
+            partsDB.forEach(p => {
+                if (p.cat === activeCategory && (p.brand || p.size)) { delete p.brand; delete p.size; n++; }
+            });
+            savePartsToStorage();
+            closeClassifyModal();
+            activeBrand = 'all';
+            activeSize = 'all';
+            renderPartsList();
+            showToast(n ? `Đã đặt lại phân loại tự động cho ${n} linh kiện` : 'Danh mục này đang để tự động hết rồi', 'info');
+            if (n) scheduleAutoSync(700);
         }
 
         function uploadPartImage(partId, input) {
@@ -2768,6 +3892,8 @@
                     brand: brandInfo,
                     categories: CATEGORIES,
                     samplePCs: samplePCs,
+                    seedsApplied: seedsApplied,
+                    sizeGroups: sizeGroups,
                     parts: partsDB,
                     selectedBuild: selectedBuild,
                     discount: Number(document.getElementById('discount-input')?.value) || 0,
@@ -2812,6 +3938,9 @@
                     }
 
                     partsDB = importedParts;
+                    seedsApplied = (!Array.isArray(parsed) && Array.isArray(parsed.seedsApplied)) ? parsed.seedsApplied.slice() : [];
+                    applySeeds();
+                    if (!Array.isArray(parsed) && Array.isArray(parsed.sizeGroups)) { sizeGroups = normalizeSizeGroups(parsed.sizeGroups); saveSizeGroups(); }
                     if (!Array.isArray(parsed) && Array.isArray(parsed.categories) && parsed.categories.length > 0) {
                         CATEGORIES = parsed.categories;
                         if (!CATEGORIES.some(c => c.id === activeCategory)) {
@@ -2875,6 +4004,10 @@
             samplePCs = JSON.parse(JSON.stringify(DEFAULT_SAMPLE_PCS));
             activeCategory = CATEGORIES[0]?.id || 'cpu';
             partsDB = JSON.parse(JSON.stringify(DEFAULT_PARTS));
+            seedsApplied = ['monitors-v1'];
+            sizeGroups = [22, 24, 27, 32, 34, 43];
+            saveSizeGroups();
+            try { localStorage.setItem('dcnam_seeds', JSON.stringify(seedsApplied)); } catch (e) {}
             selectedBuild = {};
             closeResetConfirm();
             renderBrandInfo();
@@ -2978,4 +4111,3 @@
     </script>
 </body>
 </html>
-```
