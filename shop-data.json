@@ -1,6 +1,6 @@
 {
   "app": "DcNam-BuildPC",
-  "updatedAt": "2026-12-15T09:03:08.808Z",
+  "updatedAt": "2026-12-15T09:09:06.322Z",
   "brand": {
     "name": "Dc Nam - Tự Build PC",
     "headline": "Tự chọn cấu hình & báo giá nhanh chóng",
@@ -149,6 +149,116 @@
     43
   ],
   "parts": [
+    {
+      "id": "main-1797325745609-9",
+      "cat": "main",
+      "name": "Mainboard Gigabyte B760M DS3H DDR4",
+      "spec": "Linh kiện chính hãng",
+      "price": 2700000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797325745609-8",
+      "cat": "main",
+      "name": "Mainboard Gigabyte B760M GAMING PLUS WIFI DDR4 (Bluetooth)",
+      "spec": "Linh kiện chính hãng",
+      "price": 2890000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797325745609-7",
+      "cat": "main",
+      "name": "Mainboard Asus PRIME B760M-A DDR4",
+      "spec": "Linh kiện chính hãng",
+      "price": 2650000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797325745609-6",
+      "cat": "main",
+      "name": "Mainboard Asus B760M-A D4-CSM DDR4",
+      "spec": "Linh kiện chính hãng",
+      "price": 2650000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797325745609-5",
+      "cat": "main",
+      "name": "Mainboard MSI PRO B760M-P DDR4",
+      "spec": "Linh kiện chính hãng",
+      "price": 2450000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797325745609-4",
+      "cat": "main",
+      "name": "Mainboard Gigabyte B760M D DDR4",
+      "spec": "Linh kiện chính hãng",
+      "price": 2350000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797325745609-3",
+      "cat": "main",
+      "name": "Mainboard MSI PRO H610M-S WIFI DDR4 II",
+      "spec": "Linh kiện chính hãng",
+      "price": 2150000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797325745609-2",
+      "cat": "main",
+      "name": "Mainboard MSI B550M-A PRO",
+      "spec": "Linh kiện chính hãng",
+      "price": 1950000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797325745609-1",
+      "cat": "main",
+      "name": "Mainboard Gigabyte H610M H V3 DDR4",
+      "spec": "Linh kiện chính hãng",
+      "price": 1700000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797325745609-0",
+      "cat": "main",
+      "name": "Mainboard Colorful H510M-K M.2 V21 (Intel H510 | LGA 1200 | DDR4 | Micro-ATX)",
+      "spec": "Linh kiện chính hãng",
+      "price": 1700000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
     {
       "id": "cpu-1",
       "cat": "cpu",
