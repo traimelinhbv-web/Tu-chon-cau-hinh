@@ -1,6 +1,6 @@
 {
   "app": "DcNam-BuildPC",
-  "updatedAt": "2026-12-15T09:16:11.474Z",
+  "updatedAt": "2026-12-15T09:27:11.528Z",
   "brand": {
     "name": "Dc Nam - Tự Build PC",
     "headline": "Tự chọn cấu hình & báo giá nhanh chóng",
@@ -149,6 +149,226 @@
     43
   ],
   "parts": [
+    {
+      "id": "main-1797326830797-19",
+      "cat": "main",
+      "name": "Mainboard Asus ROG STRIX Z890-E GAMING WIFI DDR5 (Thunderbolt 4+Bluetooth)",
+      "spec": "Linh kiện chính hãng",
+      "price": 14950000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797326830797-18",
+      "cat": "main",
+      "name": "Mainboard ASUS ROG STRIX Z790-A GAMING WIFI II DDR5",
+      "spec": "Linh kiện chính hãng",
+      "price": 7650000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797326830797-17",
+      "cat": "main",
+      "name": "Mainboard Asus TUF Gaming Z790 PLUS Wifi DDR5",
+      "spec": "Linh kiện chính hãng",
+      "price": 7200000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797326830797-16",
+      "cat": "main",
+      "name": "Mainboard MSI PRO Z890-S WIFI6E DDR5 (Wifi+Bluetooth+Thunderbolt 4)",
+      "spec": "Linh kiện chính hãng",
+      "price": 6200000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797326830797-15",
+      "cat": "main",
+      "name": "Mainboard Gigabyte Z890M AORUS ELITE WIFI7 DDR5 (Bluetooth)",
+      "spec": "Linh kiện chính hãng",
+      "price": 6050000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797326830797-14",
+      "cat": "main",
+      "name": "Mainboard Gigabyte Z890 UD WIFI6E DDR5 (Bluetooth)",
+      "spec": "Linh kiện chính hãng",
+      "price": 5990000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797326830797-13",
+      "cat": "main",
+      "name": "Mainboard MSI Z790 GAMING PLUS WIFI DDR5",
+      "spec": "Linh kiện chính hãng",
+      "price": 5890000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797326830797-12",
+      "cat": "main",
+      "name": "Mainboard Gigabyte Z790M AORUS ELITE AX DDR5 (Wifi+Bluetooth)",
+      "spec": "Linh kiện chính hãng",
+      "price": 5550000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797326830797-11",
+      "cat": "main",
+      "name": "Mainboard Asus Z890M-PLUS WIFI CSM DDR5",
+      "spec": "Linh kiện chính hãng",
+      "price": 5550000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797326830797-10",
+      "cat": "main",
+      "name": "Mainboard Asus PRIME Z790-P WIFI-CSM DDR5",
+      "spec": "Linh kiện chính hãng",
+      "price": 5500000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797326830797-9",
+      "cat": "main",
+      "name": "Mainboard MSI Pro Z790-P Wifi DDR5",
+      "spec": "Linh kiện chính hãng",
+      "price": 5500000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797326830797-8",
+      "cat": "main",
+      "name": "Mainboard MSI Pro Z790-P Wifi DDR4",
+      "spec": "Linh kiện chính hãng",
+      "price": 5350000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797326830797-7",
+      "cat": "main",
+      "name": "Mainboard MSI B860M Gaming Plus Wifi DDR",
+      "spec": "Linh kiện chính hãng",
+      "price": 5390000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797326830797-6",
+      "cat": "main",
+      "name": "Mainboard Gigabyte Z790 UD AX​ DDR5 (Wifi+Bluetooth)",
+      "spec": "Linh kiện chính hãng",
+      "price": 5290000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797326830797-5",
+      "cat": "main",
+      "name": "Mainboard Gigabyte Z790 D DDR4​",
+      "spec": "Linh kiện chính hãng",
+      "price": 4750000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797326830797-4",
+      "cat": "main",
+      "name": "Mainboard COLORFUL BATTLE-AX B860M-PLUS WIFI V20 DDR5",
+      "spec": "Linh kiện chính hãng",
+      "price": 3900000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797326830797-3",
+      "cat": "main",
+      "name": "Mainboard Gigabyte B760M AORUS ELITE WIFI6E DDR4 GEN5",
+      "spec": "Linh kiện chính hãng",
+      "price": 3550000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797326830797-2",
+      "cat": "main",
+      "name": "Mainboard Asus TUF GAMING B760M-PLUS DDR4",
+      "spec": "Linh kiện chính hãng",
+      "price": 3100000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797326830797-1",
+      "cat": "main",
+      "name": "Mainboard Asus PRIME B760M-A WIFI DDR4 (Bluetooth)",
+      "spec": "Linh kiện chính hãng",
+      "price": 3350000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "main-1797326830797-0",
+      "cat": "main",
+      "name": "Mainboard Gigabyte B760M DS3H GEN5 DDR5",
+      "spec": "Linh kiện chính hãng",
+      "price": 3250000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
     {
       "id": "main-1797325745609-9",
       "cat": "main",
