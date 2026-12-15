@@ -1,6 +1,6 @@
 {
   "app": "DcNam-BuildPC",
-  "updatedAt": "2026-12-15T09:52:56.667Z",
+  "updatedAt": "2026-12-15T09:55:51.195Z",
   "brand": {
     "name": "Dc Nam - Tự Build PC",
     "headline": "Tự chọn cấu hình & báo giá nhanh chóng",
@@ -149,6 +149,39 @@
     43
   ],
   "parts": [
+    {
+      "id": "ram-1797328550430-2",
+      "cat": "ram",
+      "name": "RAM PC Gskill Trident Z5 RGB 16GB DDR5 | (1x16GB), 6000MHz, Intel/AMD F5-6000J3636F16GX1-TZ5RK",
+      "spec": "Linh kiện chính hãng",
+      "price": 5850000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "ram-1797328550430-1",
+      "cat": "ram",
+      "name": "RAM Desktop Gskill Ripjaws S5 (F5-6000J3636F16GX1-RS5K) 16GB (1x16GB) DDR5 6000MHz (Intel XMP / AMD EXPO)",
+      "spec": "Linh kiện chính hãng",
+      "price": 5200000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "ram-1797328550430-0",
+      "cat": "ram",
+      "name": "RAM Desktop Adata LANCER BLADE RGB Black (AX5U6000C4816G-SLABRBK) 16GB (1x 16GB) DDR5 6000Mhz",
+      "spec": "Linh kiện chính hãng",
+      "price": 5650000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
     {
       "id": "ram-1797328259737-0",
       "cat": "ram",
