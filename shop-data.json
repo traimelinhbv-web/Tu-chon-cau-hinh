@@ -1,6 +1,6 @@
 {
   "app": "DcNam-BuildPC",
-  "updatedAt": "2026-12-15T09:32:34.716Z",
+  "updatedAt": "2026-12-15T09:47:02.022Z",
   "brand": {
     "name": "Dc Nam - Tự Build PC",
     "headline": "Tự chọn cấu hình & báo giá nhanh chóng",
@@ -149,6 +149,149 @@
     43
   ],
   "parts": [
+    {
+      "id": "ram-1797328021278-12",
+      "cat": "ram",
+      "name": "RAM AGI UD138 16GB DDR4 3200MHz (Tản nhiệt, AGI320A16UD138-ST)",
+      "spec": "Linh kiện chính hãng",
+      "price": 2600000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "ram-1797328021278-11",
+      "cat": "ram",
+      "name": "Ram SSTC 16GB Bus 3200Mhz DDR4 BLACK TẢN NHIỆT (FOR INTEL)",
+      "spec": "Linh kiện chính hãng",
+      "price": 2600000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "ram-1797328021278-10",
+      "cat": "ram",
+      "name": "Ram Desktop VSP (DDR4-16GDDR0143/0173/0172/16GNDD0188) 16GB (1x16GB) DDR4 3200MHz",
+      "spec": "Linh kiện chính hãng",
+      "price": 2450000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "ram-1797328021278-9",
+      "cat": "ram",
+      "name": "Ram Dato DDR4 16GB 3200Mhz Extreme Series Tản nhiệt màu đỏ",
+      "spec": "Linh kiện chính hãng",
+      "price": 2450000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "ram-1797328021278-8",
+      "cat": "ram",
+      "name": "Ram PC Kingmax 16GB DDR4 bus 3200 BLADE X",
+      "spec": "Linh kiện chính hãng",
+      "price": 2950000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "ram-1797328021278-7",
+      "cat": "ram",
+      "name": "Ram PC Greatwall 16GB DDR4 bus 3200 (GCPC16GD43200T)",
+      "spec": "Linh kiện chính hãng",
+      "price": 2590000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "ram-1797328021278-6",
+      "cat": "ram",
+      "name": "Ram PC Exascend Essential-X 16GB DDR4 bus 3200",
+      "spec": "Linh kiện chính hãng",
+      "price": 2590000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "ram-1797328021278-5",
+      "cat": "ram",
+      "name": "Ram Kingston FURY Beast RGB 8GB (1x8GB) DDR4 3200MHz (KF432C16BB2A/8)",
+      "spec": "Linh kiện chính hãng",
+      "price": 2350000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "ram-1797328021278-4",
+      "cat": "ram",
+      "name": "Ram PC Kingmax 8GB DDR4 bus 3200 BLADE X",
+      "spec": "Linh kiện chính hãng",
+      "price": 1850000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "ram-1797328021278-3",
+      "cat": "ram",
+      "name": "RAM PC TEAM ELITE DDR4 8Gb 3200",
+      "spec": "Linh kiện chính hãng",
+      "price": 1600000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "ram-1797328021278-2",
+      "cat": "ram",
+      "name": "Ram G.Skill Ripjaws V 1x8G 3600 (F4-3600C18S-8GVK)",
+      "spec": "Linh kiện chính hãng",
+      "price": 1650000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "ram-1797328021278-1",
+      "cat": "ram",
+      "name": "RAM G.SKILL Aegis 8GB (1x8GB) DDR4 3200Mhz (F4-3200C16S-8GIS)",
+      "spec": "Linh kiện chính hãng",
+      "price": 1650000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
+    {
+      "id": "ram-1797328021278-0",
+      "cat": "ram",
+      "name": "RAM DESKTOP OCPC DDR4 8G BUSS 3200Mhz - MMX8GD432C16U",
+      "spec": "Linh kiện chính hãng",
+      "price": 1450000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
     {
       "id": "main-1797326830797-19",
       "cat": "main",
