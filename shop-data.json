@@ -1,6 +1,6 @@
 {
   "app": "DcNam-BuildPC",
-  "updatedAt": "2026-12-15T09:50:25.483Z",
+  "updatedAt": "2026-12-15T09:51:00.474Z",
   "brand": {
     "name": "Dc Nam - Tự Build PC",
     "headline": "Tự chọn cấu hình & báo giá nhanh chóng",
@@ -149,6 +149,17 @@
     43
   ],
   "parts": [
+    {
+      "id": "ram-1797328259737-0",
+      "cat": "ram",
+      "name": "Ram Desktop Adata XPG Spectrix D50 RGB White (AX4U320016G16A-SW50) 16GB (1x16GB) DDR4 3200Mhz",
+      "spec": "Linh kiện chính hãng",
+      "price": 2650000,
+      "img": "",
+      "fans": 2,
+      "theme": "dark",
+      "type": "air"
+    },
     {
       "id": "ram-1797328021278-12",
       "cat": "ram",
