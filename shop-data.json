@@ -1,6 +1,6 @@
 {
   "app": "DcNam-BuildPC",
-  "updatedAt": "2026-12-15T09:56:17.046Z",
+  "updatedAt": "2026-12-16T04:14:05.711Z",
   "brand": {
     "name": "Dc Nam - Tự Build PC",
     "headline": "Tự chọn cấu hình & báo giá nhanh chóng",
@@ -104,18 +104,20 @@
       "id": "sample-1",
       "name": "PC Văn Phòng Quốc Dân i5 12400",
       "badge": "🔥 Bán chạy",
-      "desc": "i5-12400 | H610M | RAM 16GB | SSD 255GB | Nguồn 350W",
-      "price": 6500000,
+      "desc": "",
+      "price": 0,
       "partIds": {
-        "cpu": "cpu-6",
+        "cpu": "cpu-3",
         "main": "main-5",
-        "ram": "ram-4",
+        "ram": "ram-1797328021278-0",
         "ssd": "ssd-4",
-        "psu": "psu-11",
+        "psu": "psu-10",
         "case": "case-5",
         "cooler": "cooler-n2",
         "monitor": "monitor-n1"
-      }
+      },
+      "autoName": false,
+      "useDynamicPrice": true
     },
     {
       "id": "sample-2",
