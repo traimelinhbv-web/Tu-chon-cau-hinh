@@ -1,6 +1,6 @@
 {
   "app": "DcNam-BuildPC",
-  "updatedAt": "2026-12-16T04:14:18.001Z",
+  "updatedAt": "2026-12-16T04:15:39.111Z",
   "brand": {
     "name": "Dc Nam - Tự Build PC",
     "headline": "Tự chọn cấu hình & báo giá nhanh chóng",
@@ -121,20 +121,22 @@
     },
     {
       "id": "sample-2",
-      "name": "PC Gaming Esport RTX 4060",
+      "name": "PC Gaming Esport i5 14400F 3050 6gb",
       "badge": "⭐ Hot nhất",
-      "desc": "i5-12400F | B760M | RAM 16GB RGB | RTX 4060 8GB | SSD 500GB",
-      "price": 20460000,
+      "desc": "",
+      "price": 0,
       "partIds": {
-        "cpu": "cpu-2",
-        "main": "main-2",
-        "ram": "ram-2",
-        "vga": "vga-3",
+        "cpu": "cpu-4",
+        "main": "main-8",
+        "ram": "ram-1797328021278-10",
+        "vga": "vga-6",
         "ssd": "ssd-2",
-        "psu": "psu-2",
-        "case": "case-2",
+        "psu": "psu-5",
+        "case": "case-7",
         "cooler": "cooler-1"
-      }
+      },
+      "autoName": false,
+      "useDynamicPrice": true
     }
   ],
   "seedsApplied": [
