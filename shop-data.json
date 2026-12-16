@@ -1,6 +1,6 @@
 {
   "app": "DcNam-BuildPC",
-  "updatedAt": "2026-12-16T04:14:05.711Z",
+  "updatedAt": "2026-12-16T04:14:18.001Z",
   "brand": {
     "name": "Dc Nam - Tự Build PC",
     "headline": "Tự chọn cấu hình & báo giá nhanh chóng",
@@ -102,7 +102,7 @@
   "samplePCs": [
     {
       "id": "sample-1",
-      "name": "PC Văn Phòng Quốc Dân i5 12400",
+      "name": "PC Văn Phòng Quốc Dân i3 12100",
       "badge": "🔥 Bán chạy",
       "desc": "",
       "price": 0,
