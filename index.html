@@ -134,7 +134,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-white">
+<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-white pb-20 lg:pb-0">
 
     <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -157,6 +157,7 @@
                         <span id="brand-badge-display" class="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">Chuyên Nghiệp</span>
                     </div>
                     <p id="brand-headline-display" class="text-xs text-cyan-300/90 font-medium mt-0.5">Tự chọn cấu hình &amp; báo giá nhanh chóng</p>
+                    <p id="price-updated-line" class="hidden text-[11px] text-emerald-300/80 mt-0.5"></p>
                     <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-400 mt-0.5">
                         <span>Hotline / Zalo: <strong id="brand-phone-display" class="text-cyan-400 font-bold">096 714 6893</strong></span>
                         <button onclick="copyPhone()" class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700 transition">Copy SĐT</button>
@@ -444,6 +445,7 @@
                         <div class="text-right">
                             <div id="total-price" class="text-2xl font-extrabold text-cyan-400 tracking-tight">0 ₫</div>
                             <div id="discount-display" class="hidden text-xs text-emerald-400">Đã giảm: 0 ₫</div>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Giá tạm tính, chốt đơn khi còn hàng</p>
                         </div>
                     </div>
 
@@ -461,6 +463,15 @@
 
         </div>
     </main>
+
+    <!-- Thanh mua nhanh trên điện thoại -->
+    <div class="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-[#0b0f19]/95 backdrop-blur border-t border-slate-800 px-4 py-2.5 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+            <div class="text-[11px] text-slate-400">Tổng tạm tính</div>
+            <div id="mobile-total" class="text-base font-extrabold text-cyan-400 truncate">0 ₫</div>
+        </div>
+        <button type="button" onclick="sendQuoteToZalo()" class="shrink-0 px-4 py-2.5 rounded-xl bg-[#0068ff] hover:bg-[#2a82ff] text-white text-sm font-bold">🛒 Mua ngay</button>
+    </div>
 
     <!-- Quotation Modal (Phiếu Báo Giá) -->
     <div id="quotation-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
@@ -2669,6 +2680,11 @@
             }
             if (remoteTs > 0) {
                 currentLoadedUpdatedAt = remoteTs;
+                const updLine = document.getElementById('price-updated-line');
+                if (updLine) {
+                    updLine.textContent = 'Giá cập nhật: ' + new Date(remoteTs).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+                    updLine.classList.remove('hidden');
+                }
             }
 
             if (record.brand && typeof record.brand === 'object') {
@@ -3836,6 +3852,8 @@
 
             countEl.textContent = `${count} / ${CATEGORIES.length} món`;
             totalEl.textContent = formatVND(finalTotal);
+            const mobileTotal = document.getElementById('mobile-total');
+            if (mobileTotal) mobileTotal.textContent = formatVND(finalTotal);
 
             if (discount > 0) {
                 discountEl.textContent = `Đã giảm: ${formatVND(discount)}`;
