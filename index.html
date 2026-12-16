@@ -860,7 +860,7 @@
                         <label class="cursor-pointer px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-cyan-400 border border-slate-700 shrink-0">Tải ảnh<input type="file" accept="image/*" class="hidden" onchange="handleSamplePcImageUpload(this)"></label>
                         <button type="button" onclick="clearSamplePcImage()" class="px-2.5 py-2 rounded-xl bg-rose-500/10 text-[11px] text-rose-400 border border-rose-500/20">Xóa</button>
                     </div>
-                    <img id="sample-pc-img-preview" class="hidden mt-2 w-full h-32 object-cover rounded-lg border border-slate-700">
+                    <img id="sample-pc-img-preview" class="hidden mt-2 w-full max-h-48 object-contain bg-black rounded-lg border border-slate-700">
                 </div>
                 <div>
                     <label class="text-xs text-slate-400 mb-1 block">Chọn linh kiện cấu thành bộ PC này (tùy chọn)</label>
@@ -3253,7 +3253,7 @@
         function handleSamplePcImageUpload(input) {
             const file = input.files && input.files[0];
             if (!file) return;
-            compressImageFile(file, 480, 0.7)
+            compressImageFile(file, 800, 0.8)
                 .then(url => { samplePcImgTemp = url; document.getElementById('sample-pc-img-url').value = ''; refreshSamplePcImgPreview(); })
                 .catch(() => showToast('Không đọc được ảnh này!', 'info'))
                 .finally(() => { input.value = ''; });
@@ -3304,7 +3304,7 @@
             grid.innerHTML = list.length
                 ? list.map(it => `
                     <div class="relative rounded-lg overflow-hidden border border-slate-800 ${it.visible === false ? 'opacity-40' : ''}">
-                        <img src="${it.img}" alt="" class="w-full h-28 object-cover">
+                        <a href="${it.img}" target="_blank" rel="noopener" class="flex aspect-[4/5] items-center justify-center bg-black"><img src="${it.img}" alt="" class="max-w-full max-h-full object-contain"></a>
                         ${showAll ? `<div class="absolute top-1 right-1 flex gap-1">
                             <button type="button" onclick="toggleGalleryItem('${it.id}')" class="px-1.5 py-0.5 rounded bg-black/70 text-[11px] text-white">${it.visible === false ? 'Hiện' : 'Ẩn'}</button>
                             <button type="button" onclick="deleteGalleryItem('${it.id}')" class="px-1.5 py-0.5 rounded bg-rose-600/90 text-[11px] text-white">🗑</button>
@@ -3348,7 +3348,7 @@
         function handleGalleryFiles(input) {
             const files = Array.from(input.files || []).slice(0, 10);
             if (!files.length) return;
-            Promise.all(files.map(f => compressImageFile(f, 640, 0.7)))
+            Promise.all(files.map(f => compressImageFile(f, 1000, 0.8)))
                 .then(urls => {
                     urls.forEach((u, i) => gallerySettings.items.push({ id: 'g-' + Date.now() + '-' + i, img: u, visible: true }));
                     saveGallery(); renderGallery();
@@ -3376,7 +3376,7 @@
                 const computedPrice = getSamplePcPrice(pc);
                 return `
                     <div class="bg-[#0b0f19] border border-slate-800 hover:border-cyan-500/40 rounded-xl p-3.5 flex flex-col justify-between gap-2.5 transition">
-                        ${pc.img ? `<img src="${pc.img}" alt="" class="w-full h-36 object-cover rounded-lg border border-slate-800">` : ''}
+                        ${pc.img ? `<img src="${pc.img}" alt="" class="w-full aspect-[4/3] object-contain bg-black rounded-lg border border-slate-800">` : ''}
                         <div>
                             <div class="flex items-start justify-between gap-2">
                                 <h3 class="text-sm font-bold text-white leading-snug">${escapeHtml(samplePcName(pc))}</h3>
