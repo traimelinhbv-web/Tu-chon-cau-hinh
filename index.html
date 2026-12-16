@@ -279,6 +279,141 @@
         <!-- Right Column: Live PC Assembly Preview, Summary & Sample PCs (5 cols on lg) -->
         <div class="lg:col-span-5 flex flex-col gap-5">
 
+            <!-- Toggle mô phỏng lắp ráp -->
+            <button type="button" id="btn-toggle-preview" onclick="togglePreviewPanel()" class="w-full py-2 px-3 rounded-xl bg-[#131a2a] hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300 transition">🖼️ Hiện mô phỏng lắp ráp</button>
+            <div id="live-preview-wrap" class="hidden">
+            <!-- Live PC Assembly Preview -->
+            <div class="bg-[#131a2a] border border-slate-800 rounded-2xl p-4 shadow-xl">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-sm font-bold text-white flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                        Mô Phỏng Lắp Ráp Trực Tiếp
+                    </span>
+                    <button id="btn-rgb-toggle" onclick="toggleRGB()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-500/40 text-xs font-bold text-cyan-300 hover:brightness-110 transition">
+                        ✨ LED RGB: BẬT
+                    </button>
+                </div>
+
+                <!-- SVG PC Case Visualizer -->
+                <div id="pc-preview-container" class="rgb-active relative w-full aspect-[4/3] bg-[#0b0f19] rounded-xl border border-slate-800 flex items-center justify-center overflow-hidden p-3">
+                    <svg id="pc-svg" viewBox="0 0 400 300" class="w-full h-full max-h-[280px]">
+                        <!-- Background Grid -->
+                        <defs>
+                            <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+                            </pattern>
+                        </defs>
+                        <rect width="400" height="300" fill="url(#grid)" />
+
+                        <!-- PC Case Outer Frame -->
+                        <g id="svg-case">
+                            <!-- Default Dark Case -->
+                            <rect id="case-body" x="80" y="20" width="240" height="260" rx="12" fill="#1e293b" stroke="#475569" stroke-width="3"/>
+                            <!-- Tempered Glass Window -->
+                            <rect id="case-glass" x="92" y="32" width="180" height="200" rx="6" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+                            <!-- PSU Shroud -->
+                            <rect id="case-shroud" x="92" y="236" width="216" height="34" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+                            <!-- Front Panel / Mesh -->
+                            <rect id="case-front" x="280" y="32" width="28" height="200" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+                            <!-- Front Fans (3x) -->
+                            <g class="rgb-glow">
+                                <circle cx="294" cy="70" r="10" fill="none" stroke="#06b6d4" stroke-width="2"/>
+                                <circle cx="294" cy="125" r="10" fill="none" stroke="#06b6d4" stroke-width="2"/>
+                                <circle cx="294" cy="180" r="10" fill="none" stroke="#06b6d4" stroke-width="2"/>
+                            </g>
+                        </g>
+
+                        <!-- Motherboard -->
+                        <g id="svg-mainboard" class="hidden">
+                            <rect x="105" y="45" width="130" height="165" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+                            <!-- VRM Heatsink -->
+                            <rect x="110" y="50" width="20" height="60" rx="2" fill="#334155"/>
+                            <rect x="135" y="50" width="55" height="15" rx="2" fill="#334155"/>
+                            <!-- CPU Socket Area -->
+                            <rect x="142" y="78" width="42" height="42" rx="3" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+                        </g>
+
+                        <!-- CPU Chip -->
+                        <g id="svg-cpu" class="hidden">
+                            <rect x="148" y="84" width="30" height="30" rx="3" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1.5"/>
+                            <text x="163" y="102" font-size="8" font-weight="bold" fill="#0f172a" text-anchor="middle">CPU</text>
+                        </g>
+
+                        <!-- RAM Sticks -->
+                        <g id="svg-ram" class="hidden">
+                            <rect x="195" y="75" width="6" height="48" rx="1.5" fill="#334155"/>
+                            <rect x="204" y="75" width="6" height="48" rx="1.5" fill="#334155"/>
+                            <rect x="195" y="75" width="6" height="48" rx="1.5" class="rgb-fill" opacity="0.85"/>
+                            <rect x="204" y="75" width="6" height="48" rx="1.5" class="rgb-fill" opacity="0.85"/>
+                        </g>
+
+                        <!-- M.2 SSD -->
+                        <g id="svg-ssd" class="hidden">
+                            <rect x="140" y="132" width="45" height="10" rx="2" fill="#0284c7" stroke="#38bdf8" stroke-width="1"/>
+                            <text x="162" y="139" font-size="6" fill="#ffffff" text-anchor="middle">NVMe SSD</text>
+                        </g>
+
+                        <!-- Cooler: Air Tower -->
+                        <g id="svg-cooler-air" class="hidden">
+                            <rect x="140" y="75" width="46" height="46" rx="4" fill="#475569" stroke="#94a3b8" stroke-width="2"/>
+                            <circle cx="163" cy="98" r="16" fill="#0f172a" class="rgb-glow" stroke-width="2"/>
+                            <path d="M163 85 L163 111 M150 98 L176 98" stroke="#94a3b8" stroke-width="2" class="fan-spin" style="transform-origin: 163px 98px;"/>
+                        </g>
+
+                        <!-- Cooler: AIO Liquid -->
+                        <g id="svg-cooler-aio" class="hidden">
+                            <!-- Top Radiator -->
+                            <rect x="115" y="34" width="130" height="14" rx="3" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+                            <!-- Pump Block -->
+                            <circle cx="163" cy="99" r="18" fill="#0f172a" class="rgb-glow" stroke-width="3"/>
+                            <circle cx="163" cy="99" r="8" class="rgb-fill"/>
+                            <!-- Tubes -->
+                            <path d="M175 86 Q 210 55 215 48" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M180 95 Q 220 65 225 48" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- VGA (Graphics Card) -->
+                        <g id="svg-vga" class="hidden">
+                            <rect id="vga-body" x="115" y="150" width="130" height="32" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+                            <!-- RGB Strip on VGA -->
+                            <line x1="120" y1="154" x2="240" y2="154" stroke-width="2.5" class="rgb-glow"/>
+                            <!-- Fans -->
+                            <circle cx="145" cy="168" r="10" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+                            <circle cx="180" cy="168" r="10" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+                            <circle id="vga-fan-3" cx="215" cy="168" r="10" fill="#0f172a" stroke="#475569" stroke-width="1.5" class="hidden"/>
+                        </g>
+
+                        <!-- PSU (Power Supply) -->
+                        <g id="svg-psu" class="hidden">
+                            <rect x="100" y="241" width="75" height="24" rx="3" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+                            <text x="137" y="256" font-size="8" font-weight="bold" fill="#cbd5e1" text-anchor="middle">PSU POWER</text>
+                        </g>
+                    </svg>
+
+                    <!-- Status Badge -->
+                    <div id="preview-status" class="absolute bottom-2 left-3 text-[11px] text-slate-400 bg-[#131a2a]/90 px-2.5 py-1 rounded-lg border border-slate-700">
+                        Chưa chọn linh kiện nào
+                    </div>
+                </div>
+            </div>
+
+            </div>
+            <!-- Featured / Best-Selling Sample PCs Section (Moved to Right Column) -->
+            <div class="bg-[#131a2a] border border-slate-800 rounded-2xl p-4 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h2 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+                            <span>🔥 PC Đang Bán Chạy &amp; PC Mẫu</span>
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">Nạp 1 chạm</span>
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Chọn nhanh các bộ PC mẫu được khách chốt nhiều để xem cấu hình hoặc tùy chỉnh thêm</p>
+                    </div>
+                    <button id="btn-add-sample-pc" type="button" onclick="openSamplePcModal()" class="hidden px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold transition">+ Thêm PC mẫu</button>
+                </div>
+                <div id="sample-pcs-list" class="grid grid-cols-1 gap-3">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
             <!-- Selected Build Summary -->
             <div class="bg-[#131a2a] border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-col gap-4 lg:sticky lg:top-28">
                 <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -324,22 +459,6 @@
                 </div>
             </div>
 
-            <!-- Featured / Best-Selling Sample PCs Section (Moved to Right Column) -->
-            <div class="bg-[#131a2a] border border-slate-800 rounded-2xl p-4 shadow-xl">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <div>
-                        <h2 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
-                            <span>🔥 PC Đang Bán Chạy &amp; PC Mẫu</span>
-                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">Nạp 1 chạm</span>
-                        </h2>
-                        <p class="text-xs text-slate-400 mt-0.5">Chọn nhanh các bộ PC mẫu được khách chốt nhiều để xem cấu hình hoặc tùy chỉnh thêm</p>
-                    </div>
-                    <button id="btn-add-sample-pc" type="button" onclick="openSamplePcModal()" class="hidden px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold transition">+ Thêm PC mẫu</button>
-                </div>
-                <div id="sample-pcs-list" class="grid grid-cols-1 gap-3">
-                    <!-- Populated by JS -->
-                </div>
-            </div>
         </div>
     </main>
 
@@ -3725,6 +3844,15 @@
                 discountEl.classList.add('hidden');
             }
             updateCompatBox();
+        }
+
+        function togglePreviewPanel() {
+            const wrap = document.getElementById('live-preview-wrap');
+            const btn = document.getElementById('btn-toggle-preview');
+            const show = wrap.classList.contains('hidden');
+            wrap.classList.toggle('hidden', !show);
+            btn.textContent = show ? '🙈 Ẩn mô phỏng lắp ráp' : '🖼️ Hiện mô phỏng lắp ráp';
+            if (show) updateLivePreview();
         }
 
         function updateLivePreview() {
