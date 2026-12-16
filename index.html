@@ -415,6 +415,17 @@
                     <!-- Populated by JS -->
                 </div>
             </div>
+            <!-- Thư viện ảnh PC đẹp -->
+            <div id="gallery-section" class="hidden bg-[#131a2a] border border-slate-800 rounded-2xl p-4 shadow-xl">
+                <h2 class="text-sm sm:text-base font-extrabold text-white mb-3">🖼️ Thư viện PC đẹp</h2>
+                <div id="gallery-shop-controls" class="hidden flex flex-wrap gap-2 mb-3">
+                    <button id="gallery-master-btn" type="button" onclick="toggleGalleryMaster()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold"></button>
+                    <button type="button" onclick="addGalleryByUrl()" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-xs font-semibold">+ Dán link ảnh</button>
+                    <label class="cursor-pointer px-2.5 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-xs font-semibold">+ Tải ảnh (chọn nhiều)<input type="file" accept="image/*" multiple class="hidden" onchange="handleGalleryFiles(this)"></label>
+                </div>
+                <div id="gallery-grid" class="grid grid-cols-2 gap-2"></div>
+            </div>
+
             <!-- Selected Build Summary -->
             <div class="bg-[#131a2a] border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-col gap-4 lg:sticky lg:top-28">
                 <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -841,6 +852,15 @@
                         <label class="text-xs text-slate-400">Nhãn nổi bật</label>
                         <input type="text" id="sample-pc-badge" placeholder="VD: 🔥 Bán chạy" class="w-full mt-1 bg-[#0b0f19] border border-slate-700 focus:border-cyan-500 rounded-xl px-3 py-2 text-sm text-white outline-none">
                     </div>
+                </div>
+                <div>
+                    <label class="text-xs text-slate-400">Ảnh PC (dán link hoặc tải ảnh, không bắt buộc)</label>
+                    <div class="flex items-center gap-2 mt-1">
+                        <input type="text" id="sample-pc-img-url" placeholder="https://..." class="flex-1 bg-[#0b0f19] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                        <label class="cursor-pointer px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-cyan-400 border border-slate-700 shrink-0">Tải ảnh<input type="file" accept="image/*" class="hidden" onchange="handleSamplePcImageUpload(this)"></label>
+                        <button type="button" onclick="clearSamplePcImage()" class="px-2.5 py-2 rounded-xl bg-rose-500/10 text-[11px] text-rose-400 border border-rose-500/20">Xóa</button>
+                    </div>
+                    <img id="sample-pc-img-preview" class="hidden mt-2 w-full h-32 object-cover rounded-lg border border-slate-700">
                 </div>
                 <div>
                     <label class="text-xs text-slate-400 mb-1 block">Chọn linh kiện cấu thành bộ PC này (tùy chọn)</label>
@@ -2143,6 +2163,8 @@
         ];
 
         let seedsApplied = [];
+        let gallerySettings = { enabled: true, items: [] };
+        let samplePcImgTemp = '';
         let partsDB = [];
         let samplePCs = [];
         let selectedBuild = {};
@@ -2352,6 +2374,7 @@
             try { seedsApplied = JSON.parse(localStorage.getItem('dcnam_seeds') || '[]'); } catch (e) { seedsApplied = []; }
             try { sizeGroups = normalizeSizeGroups(JSON.parse(localStorage.getItem('dcnam_size_groups') || 'null')); } catch (e) { sizeGroups = [22, 24, 27, 32, 34, 43]; }
             if (applySeeds()) savePartsToStorage();
+            loadGalleryLocal();
 
             hasLocalUserData = Boolean(
                 localStorage.getItem('dcnam_parts_db') ||
@@ -2365,6 +2388,7 @@
             syncPartCategorySelect();
             renderCategoryTabs();
             renderSamplePCs();
+            renderGallery();
             renderPartsList();
             updateSummary();
             updateLivePreview();
@@ -2545,6 +2569,7 @@
                 samplePCs: samplePCs,
                 seedsApplied: seedsApplied,
                 sizeGroups: sizeGroups,
+                gallery: gallerySettings,
                 parts: compactParts
             };
         }
@@ -2706,6 +2731,10 @@
             if (Array.isArray(record.samplePCs)) {
                 samplePCs = record.samplePCs;
             }
+            if (record.gallery && Array.isArray(record.gallery.items)) {
+                gallerySettings = { enabled: record.gallery.enabled !== false, items: record.gallery.items };
+                saveGallery();
+            }
 
             Object.keys(selectedBuild).forEach(catId => {
                 const cur = selectedBuild[catId];
@@ -2719,6 +2748,7 @@
 
             savePartsToStorage();
             persistCategoriesAndSamples();
+            renderGallery();
             hasLocalUserData = true;
             syncPartCategorySelect();
             renderCategoryTabs();
@@ -2843,6 +2873,7 @@
                 document.getElementById('btn-add-sample-pc').classList.add('hidden');
                 document.getElementById('shop-mode-text').textContent = 'Chế độ Chủ Shop';
                 renderSamplePCs();
+                renderGallery();
                 renderPartsList();
                 updateSummary();
                 showToast('Đã tắt Chế độ Chủ Shop', 'info');
@@ -2870,6 +2901,7 @@
                 updateAutoSyncButtonUI();
                 syncPartCategorySelect();
                 renderSamplePCs();
+                renderGallery();
                 renderPartsList();
                 showToast('Đã bật Chế độ Chủ Shop!');
             } else {
@@ -3218,6 +3250,115 @@
             return names.length ? names.join(' | ') : (pc.desc || '');
         }
 
+        function handleSamplePcImageUpload(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            compressImageFile(file, 480, 0.7)
+                .then(url => { samplePcImgTemp = url; document.getElementById('sample-pc-img-url').value = ''; refreshSamplePcImgPreview(); })
+                .catch(() => showToast('Không đọc được ảnh này!', 'info'))
+                .finally(() => { input.value = ''; });
+        }
+
+        function refreshSamplePcImgPreview() {
+            const prev = document.getElementById('sample-pc-img-preview');
+            const url = document.getElementById('sample-pc-img-url').value.trim();
+            const src = url || samplePcImgTemp;
+            if (src) { prev.src = src; prev.classList.remove('hidden'); } else { prev.classList.add('hidden'); prev.removeAttribute('src'); }
+        }
+
+        function clearSamplePcImage() {
+            samplePcImgTemp = '';
+            document.getElementById('sample-pc-img-url').value = '';
+            refreshSamplePcImgPreview();
+        }
+
+        // ===== Thư viện ảnh PC đẹp =====
+        function saveGallery() {
+            try { localStorage.setItem('dcnam_gallery', JSON.stringify(gallerySettings)); } catch (e) {}
+        }
+
+        function loadGalleryLocal() {
+            try {
+                const g = JSON.parse(localStorage.getItem('dcnam_gallery') || 'null');
+                if (g && Array.isArray(g.items)) gallerySettings = { enabled: g.enabled !== false, items: g.items };
+            } catch (e) {}
+        }
+
+        function renderGallery() {
+            const sec = document.getElementById('gallery-section');
+            const grid = document.getElementById('gallery-grid');
+            if (!sec || !grid) return;
+            const showAll = isShopMode;
+            const visible = gallerySettings.items.filter(it => it.visible !== false);
+            if (!showAll && (!gallerySettings.enabled || visible.length === 0)) {
+                sec.classList.add('hidden');
+                return;
+            }
+            sec.classList.remove('hidden');
+            const master = document.getElementById('gallery-master-btn');
+            if (master) {
+                master.textContent = gallerySettings.enabled ? '👁 Đang hiện trên trang (bấm để ẩn)' : '🙈 Đang ẩn trên trang (bấm để hiện)';
+            }
+            document.getElementById('gallery-shop-controls').classList.toggle('hidden', !showAll);
+            const list = showAll ? gallerySettings.items : visible;
+            grid.innerHTML = list.length
+                ? list.map(it => `
+                    <div class="relative rounded-lg overflow-hidden border border-slate-800 ${it.visible === false ? 'opacity-40' : ''}">
+                        <img src="${it.img}" alt="" class="w-full h-28 object-cover">
+                        ${showAll ? `<div class="absolute top-1 right-1 flex gap-1">
+                            <button type="button" onclick="toggleGalleryItem('${it.id}')" class="px-1.5 py-0.5 rounded bg-black/70 text-[11px] text-white">${it.visible === false ? 'Hiện' : 'Ẩn'}</button>
+                            <button type="button" onclick="deleteGalleryItem('${it.id}')" class="px-1.5 py-0.5 rounded bg-rose-600/90 text-[11px] text-white">🗑</button>
+                        </div>` : ''}
+                    </div>`).join('')
+                : '<div class="col-span-2 text-xs text-slate-500 text-center py-4">Chưa có ảnh nào</div>';
+        }
+
+        function toggleGalleryMaster() {
+            gallerySettings.enabled = !gallerySettings.enabled;
+            saveGallery(); renderGallery();
+            showToast(gallerySettings.enabled ? 'Đã bật mục thư viện trên trang' : 'Đã ẩn mục thư viện trên trang', 'info');
+            scheduleAutoSync(700);
+        }
+
+        function toggleGalleryItem(id) {
+            const it = gallerySettings.items.find(x => x.id === id);
+            if (!it) return;
+            it.visible = it.visible === false;
+            saveGallery(); renderGallery();
+            scheduleAutoSync(700);
+        }
+
+        function deleteGalleryItem(id) {
+            gallerySettings.items = gallerySettings.items.filter(x => x.id !== id);
+            saveGallery(); renderGallery();
+            showToast('Đã xóa ảnh khỏi thư viện', 'info');
+            scheduleAutoSync(700);
+        }
+
+        function addGalleryByUrl() {
+            const url = (prompt('Dán link ảnh (https://...)') || '').trim();
+            if (!url) return;
+            if (!/^https?:\/\//i.test(url)) { showToast('Link ảnh phải bắt đầu bằng https://', 'info'); return; }
+            gallerySettings.items.push({ id: 'g-' + Date.now(), img: url, visible: true });
+            saveGallery(); renderGallery();
+            showToast('Đã thêm ảnh vào thư viện!');
+            scheduleAutoSync(700);
+        }
+
+        function handleGalleryFiles(input) {
+            const files = Array.from(input.files || []).slice(0, 10);
+            if (!files.length) return;
+            Promise.all(files.map(f => compressImageFile(f, 640, 0.7)))
+                .then(urls => {
+                    urls.forEach((u, i) => gallerySettings.items.push({ id: 'g-' + Date.now() + '-' + i, img: u, visible: true }));
+                    saveGallery(); renderGallery();
+                    showToast(`Đã thêm ${urls.length} ảnh vào thư viện!`);
+                    scheduleAutoSync(700);
+                })
+                .catch(() => showToast('Có ảnh không đọc được, thử ảnh khác!', 'info'))
+                .finally(() => { input.value = ''; });
+        }
+
         function renderSamplePCs() {
             const container = document.getElementById('sample-pcs-list');
             if (!container) return;
@@ -3235,6 +3376,7 @@
                 const computedPrice = getSamplePcPrice(pc);
                 return `
                     <div class="bg-[#0b0f19] border border-slate-800 hover:border-cyan-500/40 rounded-xl p-3.5 flex flex-col justify-between gap-2.5 transition">
+                        ${pc.img ? `<img src="${pc.img}" alt="" class="w-full h-36 object-cover rounded-lg border border-slate-800">` : ''}
                         <div>
                             <div class="flex items-start justify-between gap-2">
                                 <h3 class="text-sm font-bold text-white leading-snug">${escapeHtml(samplePcName(pc))}</h3>
@@ -3304,6 +3446,10 @@
             document.getElementById('sample-pc-modal-title').textContent = existing ? 'Sửa PC Mẫu' : 'Thêm PC Đang Bán Chạy / PC Mẫu';
             document.getElementById('sample-pc-name').value = existing && !existing.autoName ? (existing.name || '') : '';
             document.getElementById('sample-pc-badge').value = existing ? (existing.badge || '🔥 Bán chạy') : '🔥 Bán chạy';
+            samplePcImgTemp = existing?.img || '';
+            document.getElementById('sample-pc-img-url').value = /^https?:/i.test(samplePcImgTemp) ? samplePcImgTemp : '';
+            document.getElementById('sample-pc-img-url').oninput = refreshSamplePcImgPreview;
+            refreshSamplePcImgPreview();
 
             const currentMap = existing?.partIds || {};
             picker.innerHTML = CATEGORIES.map(cat => {
@@ -3339,7 +3485,8 @@
                 showToast('Hãy chọn ít nhất 1 linh kiện cho PC mẫu!', 'info');
                 return;
             }
-            const data = { name: typedName, autoName: !typedName, badge, partIds, price: 0, useDynamicPrice: true, desc: '' };
+            const imgVal = document.getElementById('sample-pc-img-url').value.trim() || samplePcImgTemp;
+            const data = { name: typedName, autoName: !typedName, badge, partIds, price: 0, useDynamicPrice: true, desc: '', img: imgVal };
             if (editId) {
                 const idx = samplePCs.findIndex(s => s.id === editId);
                 if (idx !== -1) samplePCs[idx] = { ...samplePCs[idx], ...data };
@@ -4629,6 +4776,7 @@
                     samplePCs: samplePCs,
                     seedsApplied: seedsApplied,
                     sizeGroups: sizeGroups,
+                    gallery: gallerySettings,
                     parts: partsDB,
                     selectedBuild: selectedBuild,
                     discount: Number(document.getElementById('discount-input')?.value) || 0,
@@ -4684,6 +4832,10 @@
                     }
                     if (!Array.isArray(parsed) && Array.isArray(parsed.samplePCs)) {
                         samplePCs = parsed.samplePCs;
+                    }
+                    if (!Array.isArray(parsed) && parsed.gallery && Array.isArray(parsed.gallery.items)) {
+                        gallerySettings = { enabled: parsed.gallery.enabled !== false, items: parsed.gallery.items };
+                        saveGallery();
                     }
                     persistCategoriesAndSamples();
                     syncPartCategorySelect();
